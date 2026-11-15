@@ -1,43 +1,79 @@
 // Edit this file to update all the text on the site.
 export const profile = {
   name: 'Abby Xiong',
-  role: 'Computer Science and Art',
+  role: 'Computer Science and Arts',
   role_additional: 'Additional major in HCI',
+  minor: 'Minor in Philosophy',
   school: 'Carnegie Mellon University',
   school_url: 'https://www.cmu.edu',
   location: 'Pittsburgh, PA',
-  tagline: 'I am interested in social computing, cretaing good for the internet and build in things things for the web.',
+  tagline: "I'm an undergraduate at Carnegie Mellon University studying Computer Science and Arts, with an additional major in Human-Computer Interaction and a minor in Philosophy.",
   about: [
-    "Hi! I'm a developer who enjoys turning ideas into simple, useful products.",
-    "When I'm not coding, you can find me reading, hiking, or trying new recipes.",
+    'My research is in human-AI interaction and AI governance: how people evaluate, contest, and govern AI systems, especially where AI meets creative work, creators\' rights, and privacy.',
   ],
   // Put a photo in the /public folder and set this to '/your-file.jpg'.
   // Leave it empty ('') to show your initials instead.
   photo: '',
-  // Placeholders: edit these.
-  interests: ['Social computing', 'Human-computer interaction', 'Web development'],
+  interests: ['Human-AI interaction', 'AI governance', 'Creative work and creators\' rights', 'Privacy'],
   links:[],
   skills: ['JavaScript', 'React', 'HTML', 'CSS', 'Git'],
   email: 'abbyx@andrew.cmu.edu',
 }
 
+export const research = [
+  {
+    role: 'Undergraduate Research Assistant (SURA Fellow)',
+    org: 'PeeX Lab, Heinz College, CMU',
+    detail: 'Advisor: Prof. Alessandro Acquisti',
+    dates: 'May 2026 – Present',
+    description: 'Contribute to the Internet Behavior Experiment, a large-scale randomized field experiment testing whether behavioral ad tracking causally changes consumer purchase behavior. Built data pipelines for 20K+ participants and a hybrid purchase-detection pipeline (rule-based and LLM-based) that reached 95.9% accuracy.',
+  },
+  {
+    role: 'Research Assistant',
+    org: 'School of Computing and Information, University of Pittsburgh',
+    dates: 'Sep 2026 – Present',
+    description: 'Research on how small community nonprofits adopt, adapt, and are affected by AI tools, and what support they need to use them responsibly with limited staff, budgets, and technical capacity.',
+  },
+  {
+    role: 'AI & Society Fellow',
+    org: 'Block Center for Technology and Society, CMU',
+    dates: 'Oct 2026 – Present',
+    description: 'Year-long interdisciplinary fellowship on the societal impacts of AI. Examining how public debate over AI divides along technical fluency and whose livelihoods are at stake.',
+  },
+  {
+    role: 'Research Assistant',
+    org: 'Human-Computer Interaction Institute, CMU',
+    dates: 'Jan 2026 – May 2026',
+    description: 'Literature reviews on LLM-as-a-judge evaluation and AI policy evaluation frameworks. Co-designed prototypes of an AI-based rubric deliberation tool that helps experts surface and reconcile disagreements when evaluating AI systems.',
+  },
+]
+
+export const teaching = [
+  {
+    role: 'Teaching Assistant',
+    org: 'Carnegie Mellon University',
+    detail: 'Intro to Probability Theory; Cognitive Psychology',
+    dates: 'Jan 2026 – Present',
+    description: 'Lead weekly recitations and office hours for 30+ students on problem-solving, experimental design, and statistical reasoning.',
+  },
+]
+
+export const honors = [
+  { title: 'AI & Society Fellowship, Block Center for Technology and Society, CMU', year: '2026–2027' },
+  { title: 'Summer Undergraduate Research Award (SURA), CMU', year: '2026' },
+  { title: 'Film-Making and Post-Production Fellowship, The Andy Warhol Museum', year: '2026' },
+]
+
+// url is optional: leave it out and the title just won't be a link
 export const projects = [
   {
-    title: 'Project One',
-    description: 'A short description of what this project does and why it matters.',
-    tags: ['React', 'CSS'],
-    url: 'https://github.com/your-username/project-one',
+    title: 'OurHouse',
+    description: 'Full-stack web app deployed on AWS EC2 (Nginx, Gunicorn, MySQL). Led frontend design and development for a team of four.',
+    tags: ['Django', 'React', 'AWS'],
   },
   {
-    title: 'Project Two',
-    description: 'Another project, with a sentence about the problem it solves.',
-    tags: ['JavaScript', 'API'],
-    url: 'https://github.com/your-username/project-two',
-  },
-  {
-    title: 'Project Three',
-    description: 'A third project to round out the grid.',
-    tags: ['Node', 'Design'],
-    url: 'https://github.com/your-username/project-three',
+    title: 'CMU Fence',
+    description: 'Real-time collaborative digital canvas with room-based multiplayer sessions.',
+    tags: ['React', 'WebSockets', 'Python'],
   },
 ]

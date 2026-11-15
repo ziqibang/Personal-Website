@@ -36,6 +36,8 @@ export default function Sidebar() {
         <br />
         {profile.role_additional}
         <br />
+        {profile.minor}
+        <br />
         <a href={profile.school_url} target="_blank" rel="noreferrer">{profile.school}</a>
       </p>
 

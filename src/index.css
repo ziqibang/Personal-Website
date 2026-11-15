@@ -184,20 +184,65 @@ p { margin: 0 0 1rem; }
   flex-direction: column;
 }
 .card {
-  display: block;
   padding: 0.75rem 0;
-  color: var(--text);
 }
 .card:first-child { padding-top: 0; }
-.card:hover { text-decoration: none; }
-.card:hover h3 { text-decoration: underline; }
 .card h3 {
   font-size: 1.05rem;
   font-weight: 600;
-  color: var(--accent);
   margin-bottom: 0.15rem;
 }
 .card p { margin: 0; }
+
+/* ---------- Research / Teaching entries ---------- */
+.entry { margin-bottom: 1.5rem; }
+.entry:last-child { margin-bottom: 0; }
+.entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+.entry-head h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0;
+}
+.entry-dates {
+  flex-shrink: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.entry-org {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0.1rem 0 0.4rem;
+}
+.entry p:last-child { margin-bottom: 0; }
+
+/* ---------- Honors ---------- */
+.honors-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.honors-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+/* On phones, put dates under the title instead of to the right,
+   and let the nav links wrap under your name */
+@media (max-width: 600px) {
+  .entry-head, .honors-list li { flex-direction: column; gap: 0; }
+  .navbar { position: static; }
+  .navbar-inner { flex-wrap: wrap; height: auto; padding: 0.75rem 0; gap: 0.25rem; }
+  .navbar nav { flex-wrap: wrap; gap: 0.25rem 1rem; }
+}
 
 /* ---------- Footer ---------- */
 .footer {
