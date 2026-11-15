@@ -1,7 +1,7 @@
 import { profile } from '../data/content.js'
 import ThemeToggle from './ThemeToggle.jsx'
 
-const sections = ['about', 'projects', 'contact']
+const sections = ['about', 'projects']
 
 export default function Navbar() {
   return (

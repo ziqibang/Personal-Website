@@ -1,39 +1,46 @@
+/* ---------- Theme colors ---------- */
 :root {
   --bg: #ffffff;
-  --surface: #f5f6f8;
-  --text: #1c1e21;
-  --muted: #5f6670;
-  --accent: #3b5bdb;
-  --border: #e3e6ea;
-  --radius: 10px;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --surface: #f6f7f9;
+  --text: #3d4246;
+  --heading: #222629;
+  --muted: #6b7278;
+  --accent: #2a6db0;
+  --border: #e4e7eb;
+  --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 16px;
   line-height: 1.6;
   color: var(--text);
   background: var(--bg);
 }
 
 :root[data-theme="dark"] {
-    --bg: #121417;
-    --surface: #1c1f24;
-    --text: #e8eaed;
-    --muted: #9aa1ab;
-    --accent: #7c9bff;
-    --border: #2b2f36;
-  }
-
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; }
-a { color: var(--accent); text-decoration: none; }
-h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5rem; }
-
-.container {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 0 1.25rem;
+  --bg: #121417;
+  --surface: #1a1d22;
+  --text: #cfd3d7;
+  --heading: #eceef0;
+  --muted: #9aa1ab;
+  --accent: #7fb3e6;
+  --border: #2b2f36;
 }
 
-/* Navbar */
+/* ---------- Basics ---------- */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3 { color: var(--heading); line-height: 1.25; margin: 0 0 0.5rem; }
+p { margin: 0 0 1rem; }
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ---------- Navbar ---------- */
 .navbar {
   position: sticky;
   top: 0;
@@ -47,135 +54,168 @@ h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5rem; }
   justify-content: space-between;
   height: 60px;
 }
+.logo {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--text);
+}
+.logo:hover { text-decoration: none; }
+.navbar nav { display: flex; align-items: center; gap: 1.75rem; }
+.navbar nav a { color: var(--muted); font-size: 0.95rem; }
+.navbar nav a:hover { color: var(--text); text-decoration: none; }
 .theme-toggle {
   background: none;
-  border: none solid var(--border);
-  border-radius: 999px;
-  padding: 0.25rem 0.6rem;
+  border: none;
+  padding: 0.25rem;
   cursor: pointer;
   font-size: 1rem;
 }
-.logo { font-weight: 700; color: var(--text); }
-.navbar nav { display: flex; gap: 1.5rem; }
-.navbar nav a { color: var(--muted); }
-.navbar nav a:hover { color: var(--text); }
 
-/* Hero */
-.hero { padding-top: 7rem; padding-bottom: 5rem; }
-.hero h1 {
-  font-size: clamp(2.75rem, 8vw, 4.5rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-  margin-bottom: 0.75rem;
+/* ---------- Two-column layout ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 3.5rem;
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
 }
-.hero h2 {
-  font-size: clamp(1.2rem, 3vw, 1.6rem);
-  color: var(--text);
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  margin-bottom: 0.75rem;
+
+/* ---------- Sidebar (profile) ---------- */
+.sidebar {
+  position: sticky;
+  top: calc(60px + 2.5rem);   /* below the navbar */
+  align-self: start;
 }
-.hero-meta {
+.avatar {
+  display: block;
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  margin-bottom: 1.25rem;
+}
+.avatar-placeholder {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0.25rem 0.75rem;
-  list-style: none;
-  padding: 0;
-  margin: 0 0 1.75rem;
+  justify-content: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
   color: var(--muted);
-  font-size: 0.95rem;
+  font-family: var(--serif);
+  font-size: 3rem;
 }
-/* small dot between items */
-.hero-meta li + li::before {
-  content: '';
-  display: inline-block;
-  width: 4px;
-  height: 4px;
-  margin-right: 0.75rem;
-  border-radius: 50%;
-  background: var(--accent);
-  vertical-align: middle;
-}
-.eyebrow {
-  color: var(--accent);
+.sidebar-name {
+  font-family: var(--serif);
+  font-size: 1.6rem;
   font-weight: 600;
-  font-size: 0.85rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin: 0 0 0.75rem;
+  margin-bottom: 0.25rem;
 }
-.tagline {
-  max-width: 36rem;
+.sidebar-role {
   color: var(--muted);
-  font-size: 1.125rem;
-  line-height: 1.7;
+  margin-bottom: 1.25rem;
+}
+.sidebar-details {
+  list-style: none;
+  padding: 1.25rem 0 0;
+  margin: 0;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.sidebar-details li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+  overflow-wrap: anywhere;   /* long emails wrap instead of overflowing */
+}
+.icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  fill: currentColor;
+}
+
+/* ---------- Sections ---------- */
+.section {
+  padding-bottom: 2.5rem;
+  scroll-margin-top: 80px;
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1rem;
+}
+.subheading {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 1.5rem 0 0.5rem;
+}
+
+/* ---------- About: Interests ---------- */
+.plain-list {
+  padding-left: 1.2rem;
   margin: 0;
 }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+.plain-list li { margin-bottom: 0.4rem; }
 
-/* Buttons */
-.button {
-  display: inline-block;
-  padding: 0.65rem 1.25rem;
-  border-radius: var(--radius);
-  background: var(--accent);
-  color: #fff;
-  font-weight: 600;
-  border: 2px solid var(--accent);
-}
-.button:hover { opacity: 0.9; }
-.button-outline { background: transparent; color: var(--accent); }
-
-/* Sections */
-.section { padding-top: 4rem; padding-bottom: 4rem; scroll-margin-top: 60px; }
-.section-title { font-size: 1.75rem; margin-bottom: 1.25rem; }
-
-/* Tags */
+/* ---------- Tags ---------- */
+/* Plain text with a dot between items: React · CSS */
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
   list-style: none;
   padding: 0;
-  margin: 1rem 0 0;
+  margin: 0.5rem 0 0;
 }
-.tags li {
-  font-size: 0.85rem;
-  padding: 0.2rem 0.65rem;
-  border-radius: 999px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  color: var(--muted);
-}
+.tags li { color: var(--muted); }
+.tags li + li::before { content: '·'; margin: 0 0.5rem; }
 
-/* Projects */
+/* inside project entries, slightly smaller */
+.card .tags { margin-top: 0.25rem; }
+.card .tags li { font-size: 0.85rem; }
+
+/* ---------- Projects (list style) ---------- */
 .project-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 1rem;
+  display: flex;
+  flex-direction: column;
 }
 .card {
   display: block;
-  padding: 1.25rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
+  padding: 0.75rem 0;
   color: var(--text);
-  transition: transform 0.15s, border-color 0.15s;
 }
-.card:hover { transform: translateY(-3px); border-color: var(--accent); }
-.card p { color: var(--muted); margin: 0; }
+.card:first-child { padding-top: 0; }
+.card:hover { text-decoration: none; }
+.card:hover h3 { text-decoration: underline; }
+.card h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 0.15rem;
+}
+.card p { margin: 0; }
 
-/* Contact */
-.social-links { display: flex; gap: 1.25rem; margin-top: 1.5rem; }
-
-/* Footer */
+/* ---------- Footer ---------- */
 .footer {
   border-top: 1px solid var(--border);
   padding: 1.5rem 0;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   text-align: center;
 }
+
+/* ---------- Phones / small screens: stack the columns ---------- */
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding-top: 2rem;
+  }
+  .sidebar { position: static; text-align: center; }
+  .avatar { width: 150px; height: 150px; margin-left: auto; margin-right: auto; }
+  .sidebar-details { display: inline-block; text-align: left; }
+  }

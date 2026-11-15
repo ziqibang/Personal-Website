@@ -1,9 +1,9 @@
 import { projects } from '../data/content.js'
-import ProjectCard from './ProjectCard.jsx'
+import ProjectCard from '../components/ProjectCard.jsx'
 
 export default function Projects() {
   return (
-    <section id="projects" className="section container">
+    <section id="projects" className="section">
       <h2 className="section-title">Projects</h2>
       <div className="project-grid">
         {projects.map((project) => (
