@@ -1,4 +1,5 @@
 import { profile } from '../data/content.js'
+import ThemeToggle from './ThemeToggle.jsx'
 
 const sections = ['about', 'projects', 'contact']
 
@@ -13,6 +14,7 @@ export default function Navbar() {
               {id[0].toUpperCase() + id.slice(1)}
             </a>
           ))}
+        <ThemeToggle />
         </nav>
       </div>
     </header>
