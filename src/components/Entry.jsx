@@ -2,18 +2,20 @@
 //   Role                                   Dates
 //   Organization · detail
 //   Description
-export default function Entry({ role, org, detail, dates, description }) {
+// `heading` is the heading level that fits where the list is.
+export default function Entry({ heading: Heading = 'h3', role, org, detail, dates, description, url }) {
   return (
-    <div className="entry">
-      <div className="entry-head">
-        <h3>{role}</h3>
-        <span className="entry-dates">{dates}</span>
-      </div>
+    <li className="entry">
+      <Heading className="entry-title">
+        {/* Only a link if the entry has a url */}
+        {url ? <a href={url} target="_blank" rel="noreferrer">{role}</a> : <span>{role}</span>}
+      </Heading>
+      <span className="entry-dates">{dates}</span>
       <p className="entry-org">
         {org}
         {detail && <> · {detail}</>}
       </p>
-      <p>{description}</p>
-    </div>
+      <p className="entry-description">{description}</p>
+    </li>
   )
 }

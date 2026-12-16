@@ -1,5 +1,7 @@
 import { useState } from 'react'
+import Background from './components/Background.jsx'
 import Navbar from './components/Navbar.jsx'
+import NameBlock from './components/NameBlock.jsx'
 import Sidebar from './components/Sidebar.jsx'
 import About from './components/About.jsx'
 import Research from './components/Research.jsx'
@@ -8,15 +10,37 @@ import Projects from './components/Projects.jsx'
 import Sketches from './components/Sketches.jsx'
 import Honors from './components/Honors.jsx'
 import Footer from './components/Footer.jsx'
+import useMediaQuery from './background/useMediaQuery.js'
+
+// Remembers the visitor's choice. Storage can be blocked, and then it just isn't remembered.
+const PAUSED_KEY = 'background-paused'
+function readPaused() {
+  try { return localStorage.getItem(PAUSED_KEY) === 'true' } catch { return false }
+}
+function savePaused(paused) {
+  try { localStorage.setItem(PAUSED_KEY, paused) } catch { /* not remembered */ }
+}
 
 export default function App() {
   // The id of the camera sketch that is running, if any. Everything else on the page pauses for it.
   const [cameraSketch, setCameraSketch] = useState(null)
 
+  // The background: the visitor's own pause button
+  const [paused, setPaused] = useState(readPaused)
+  const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
+
+  function togglePaused() {
+    setPaused(!paused)
+    savePaused(!paused)
+  }
+
   return (
     <>
-      <Navbar />
-      <div className="container layout">
+      <Background playing={!paused && !reducedMotion} />
+      {/* With reduced motion the background is always still, so there is nothing to pause */}
+      <Navbar background={reducedMotion ? null : { paused, onToggle: togglePaused }} />
+      <NameBlock />
+      <div className="layout">
         <Sidebar />
         <main>
           <About />

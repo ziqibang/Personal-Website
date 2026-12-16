@@ -1,0 +1,24 @@
+/* The animated pattern and its two colours */
+
+:root {
+  --pattern-blue: var(--accent);
+  --pattern-white: #FFFFFF;
+  --sheet: var(--surface);
+}
+:root[data-theme='dark'] {
+  --pattern-blue: var(--paper);
+  --pattern-white: var(--accent);
+}
+
+/* ---------- The canvas ---------- */
+.background {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 100vh;
+  height: 100lvh;   /* doesn't change when a phone's address bar slides away */
+  overflow: hidden;
+  pointer-events: none;
+}
+.background canvas { display: block; }
+body { background: none; }   /* it would cover the canvas; html still has the page colour */

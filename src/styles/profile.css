@@ -1,0 +1,71 @@
+/* The profile: a solid accent card with a folder tab, on a paper border.
+   The border and outline are shared with the name block, in layout.css. */
+.profile {
+  position: sticky;
+  top: calc(var(--nav-height) + 24px);
+  align-self: start;
+  color: var(--on-accent);
+  font-size: var(--text-body);
+  line-height: 1.6;
+}
+.profile a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.profile a:hover { text-decoration-thickness: 2px; }
+.profile a:focus-visible { outline-color: currentColor; }
+
+.profile .file-tab-rule { border: 0; }
+.profile .file-tab {
+  --tab-fill: var(--accent);
+  --tab-line: var(--accent);
+  --tab-text: var(--on-accent);
+  --tab-height: 40px;
+}
+.profile .file-tab a { padding: 12px 0; }
+
+.profile-card { padding: 20px 24px 8px; background: var(--accent); }
+.profile-role { margin: 12px 0; }
+
+.portrait { position: relative; width: 160px; height: 160px; outline: 1px solid var(--on-accent); }
+.portrait canvas, .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* The halftone covers the plain photo. Its solid background hides the photo until the dots are drawn. */
+.portrait .portrait-halftone { position: absolute; inset: 0; background: var(--pattern-blue); transition: opacity 200ms; }
+.portrait:hover .portrait-halftone { opacity: 0; }
+@media (hover: none) { .portrait .portrait-halftone { display: none; } }
+@media (prefers-reduced-motion: reduce) { .portrait .portrait-halftone { transition: none; } }
+.portrait i { position: absolute; width: 8px; height: 8px; margin: -4px; background: var(--on-accent); }
+.portrait i:nth-of-type(1) { top: 0; left: 0; }
+.portrait i:nth-of-type(2) { top: 0; right: 0; }
+.portrait i:nth-of-type(3) { bottom: 0; left: 0; }
+.portrait i:nth-of-type(4) { bottom: 0; right: 0; }
+
+.profile-details { margin: 0; padding: 0; list-style: none; font-size: var(--text-date); }
+.profile-details li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  border-top: 1px solid;
+  overflow-wrap: anywhere;
+}
+.profile-label { flex: 0 0 9ch; font: 500 var(--text-label)/1.3 var(--mono); }
+.profile-details a { padding: 7px 0; }
+.profile-details .profile-links { justify-content: space-between; }
+
+/* Too short to show the whole card at once, so let it scroll with the page */
+@media (max-height: 560px) {
+  .profile { position: static; }
+}
+
+/* One column: the crop sits beside the text */
+@media (max-width: 1000px) {
+  .profile { position: static; }
+  .profile-card { display: grid; grid-template-columns: auto 1fr; gap: 20px 24px; align-items: center; }
+  .profile-role { margin: 0; }
+  .profile-details { grid-column: 1 / -1; }
+  .profile-details li { min-height: 44px; }
+  .profile-details a { padding: 10px 0; }
+  .profile-details .profile-links { justify-content: flex-start; gap: 32px; }
+}
+@media (max-width: 720px) {
+  .profile-card { gap: 20px 16px; padding: 20px 20px 8px; }
+  .portrait { width: 88px; height: 88px; }
+}

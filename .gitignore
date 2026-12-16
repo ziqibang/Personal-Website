@@ -3,3 +3,5 @@ dist
 .DS_Store
 *.log
 test-screenshots/
+# the original of my photo; the site uses public/images/abby-xiong.jpg
+/Abby Xiong.jpg

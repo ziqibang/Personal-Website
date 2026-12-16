@@ -1,0 +1,104 @@
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--rule);
+  background: var(--sheet);
+  font-family: var(--mono);
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1.3;
+}
+.site-nav-inner {
+  display: flex;
+  height: var(--nav-height);
+}
+
+/* Name and links. Scrolls sideways when it doesn't fit; the theme button stays put. */
+.site-nav-scroll {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.site-nav nav {
+  display: flex;
+  flex-shrink: 0;
+  margin-left: auto;
+  counter-reset: link;
+}
+.site-nav a, .site-nav button {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5ch;
+  padding: 0 var(--space-3);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.site-nav a:hover { text-decoration: none; }
+@media (hover: hover) {
+  .site-nav a:hover, .site-nav button:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+/* Inside the bar, because the scrolling row would cut off an outer outline */
+.site-nav :focus-visible { outline-offset: -5px; }
+
+.site-nav .site-nav-name { padding-left: 0; font-weight: 800; }
+.site-nav .site-nav-name:focus-visible { outline-offset: -2px; }
+
+/* Numbers follow the order of the links, which is the order of the sections */
+.site-nav nav a { counter-increment: link; }
+.site-nav nav a::before {
+  content: counter(link, decimal-leading-zero);
+  content: counter(link, decimal-leading-zero) / '';
+}
+/* The current section is a solid block */
+.site-nav nav a[aria-current] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.site-nav nav a[aria-current]:focus-visible { outline-color: var(--on-accent); }
+
+.site-nav button {
+  justify-content: center;
+  min-width: 72px;
+  margin-left: var(--space-3);
+  border: 1px solid var(--rule);
+  border-width: 0 1px;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Tighter, so every link still fits on a tablet */
+@media (max-width: 900px) {
+  .site-nav { font-size: var(--text-label); }
+  .site-nav nav a, .site-nav .site-nav-name { padding-right: var(--space-2); }
+  .site-nav nav a { padding-left: var(--space-2); }
+  .site-nav button { min-width: 64px; }
+}
+
+.site-nav .background-toggle { border-right: 0; }
+.site-nav .background-toggle + button { margin-left: 0; }
+.background-toggle svg { width: 10px; height: 10px; fill: currentColor; }
+
+/* Only the icon fits beside the links here */
+@media (max-width: 1220px) {
+  .site-nav .background-toggle { min-width: 44px; }
+  .background-toggle-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (max-width: 800px) {
+  .site-nav button { margin-left: 0; border-right: 0; }
+}
