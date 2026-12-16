@@ -88,9 +88,12 @@ Two families, self-hosted:
 - **JetBrains Mono** for the name, section headings, navigation, tabs, years, counts, tags and buttons.
 - **IBM Plex Sans** for everything people read: bio, paper titles, abstracts, descriptions.
 
+The one addition is **Noto Sans SC Bold**, self-hosted with only the three characters 熊子琪 and used only in the name block.
+
 | Use | Font | Size / line height | Weight |
 |---|---|---|---|
-| Name | Mono | 172px on one line, about 100px on two lines on phones | 800 |
+| Name | Mono | about 155px on one line, about 100px on two lines on phones | 800 |
+| Chinese name | Noto Sans SC | 28% of the name | 700 |
 | Section title | Mono | 44px (32px on phones) / 1.0 | 800 |
 | Paper, position or project title | Sans | 1.25rem / 1.35 | 600 |
 | Body | Sans | 17px / 1.6 | 400 |
@@ -147,7 +150,9 @@ A solid `--sheet` bar with a `--rule` line under it and mono links. The current 
 ### Name
 The one loud moment. A large `--accent` block across the top with my name on one line (two on phones).
 
-- The end of the name runs onto a second solid block, where its colours swap exactly at the edge, inside the "n". A short cursor block follows it and doesn't blink.
+- The end of the name runs onto a second solid block, where its colours swap exactly at the edge, inside the "n".
+- The name types itself once per page load, in about 1.2 seconds, with a short cursor block moving along. Then 熊子琪 appears after it on the same baseline, at 28% of its size, or below the name on phones. The cursor ends after 熊子琪, blinks three times, then stays solid. The space is reserved from the start.
+- 熊子琪 is part of the page's one main heading and marked `lang="zh"`. Screen readers get both full names straight away, not letter by letter.
 - An 8px `--paper` border and an outline separate it from the pattern.
 
 ### Profile
@@ -198,7 +203,7 @@ The first visit follows the system setting. After that the visitor's choice is r
 ## 7. Motion
 
 - Tabs, highlights and opening files take 120 to 220ms with an ease-out curve.
-- The background is the one looping decoration. Everything else moves only in response to the visitor. No fade-in on scroll or parallax.
+- The background is the one looping decoration. The name types itself once per page load, or shows finished straight away with `prefers-reduced-motion`. Everything else moves only in response to the visitor. No fade-in on scroll or parallax.
 - The cursor is a four-point star, with an ink trail when it moves and a ripple of stars and halftone dots on each click. This is the only custom cursor. It uses only `--ink`, `--signal` and a thin black or white outline, and it fades by shrinking, not by going transparent. The trail is gone within 400ms and the ripple within 600ms.
 - The cursor never gets in the way: it is a real CSS cursor, its canvas ignores clicks, and it draws nothing while the mouse is still. Text fields keep the text cursor. Demos, sketches and videos keep their own. Touchscreens don't get it.
 - With `prefers-reduced-motion`, changes happen instantly, the background is one still frame, and the star cursor has no trail or ripple.
