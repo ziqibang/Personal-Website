@@ -1,15 +1,14 @@
-/* The animated pattern, and the solid sheets that keep it away from the text.
-   Loaded last, so it can adjust the layout from index.css. */
+/* The animated pattern and its two colours */
 
 :root {
   --pattern-blue: var(--accent);
   --pattern-white: #FFFFFF;
-  --sheet-gap: 40px;
-  --sheet-padding: var(--space-5);
+  --sheet: var(--pattern-white);   /* the sheets are the pattern's own white... */
 }
 :root[data-theme='dark'] {
   --pattern-blue: var(--paper);
   --pattern-white: var(--accent);
+  --sheet: var(--pattern-blue);    /* ...and in the dark theme, its black */
 }
 
 /* ---------- The canvas ---------- */
@@ -24,42 +23,3 @@
 }
 .background canvas { display: block; }
 body { background: none; }   /* it would cover the canvas; html still has the page colour */
-
-/* ---------- The sheets ---------- */
-/* Wider than before by exactly the sheets' padding and borders, so the text,
-   the OurHouse preview and the sketches keep the width they had */
-.container { max-width: 1164px; }
-.layout {
-  grid-template-columns: 300px minmax(0, 1fr);
-  gap: var(--sheet-gap);
-  padding-top: var(--sheet-gap);
-  padding-bottom: var(--sheet-gap);
-}
-.layout main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sheet-gap); }
-.profile, .section {
-  padding: var(--sheet-padding);
-  border: 1px solid var(--rule);
-  background: var(--surface);
-}
-.profile { top: calc(var(--nav-height) + var(--sheet-gap)); }
-.section > :last-child { margin-bottom: 0; }
-.footer { border-top-color: var(--rule); background: var(--surface); }
-
-/* Too short to show the whole profile at once, so let it scroll with the page */
-@media (max-height: 720px) {
-  .profile { position: static; }
-}
-
-/* ---------- One column ---------- */
-@media (max-width: 900px) {
-  .layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
-  .layout main { gap: var(--space-6); }
-  .profile { position: static; text-align: left; }
-}
-
-/* Phones: sheets run edge to edge, so the text keeps its full width */
-@media (max-width: 600px) {
-  .layout { gap: var(--space-5); padding: var(--space-5) 0; }
-  .layout main { gap: var(--space-5); }
-  .profile, .section { border-width: 1px 0; }
-}

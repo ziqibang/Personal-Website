@@ -1,0 +1,150 @@
+/* How the page fits together. Everything is placed in grid units (--u), which come
+   from layout/grid.js along with --cols, --grid-left and [data-layout].
+   Loaded last, so it can adjust the layout from index.css. */
+
+html { overflow-x: clip; }   /* loose squares may hang over the window's edge */
+
+/* ---------- Shapes ---------- */
+.shape {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--u);
+  height: var(--u);
+  overflow: visible;
+  fill: currentColor;
+  pointer-events: none;
+  shape-rendering: crispEdges;
+}
+.shape-frame, .shape-handle { fill: var(--accent); }
+
+/* ---------- Poster titles ---------- */
+/* The text is painted twice: once for the sheet, and once (::after) on a solid block.
+   The second copy is clipped to its block, so the colours swap exactly at the edge. */
+.poster, .poster::after {
+  margin: 0;
+  color: var(--block);
+  font: 800 var(--poster-size)/1 var(--mono);
+  white-space: nowrap;
+}
+.poster { position: absolute; }
+.poster::after {
+  content: attr(data-text);
+  content: attr(data-text) / '';   /* don't read it twice */
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  background: var(--block);
+  color: var(--sheet);
+}
+
+/* ---------- Page ---------- */
+.container { max-width: none; padding: 0; }
+.layout { display: block; padding: 0 0 var(--u); }
+.layout, .site-nav-inner {
+  width: calc(var(--cols) * var(--u));
+  margin-left: var(--grid-left);
+}
+.sheet {
+  position: relative;
+  height: calc(var(--rows) * var(--u));
+  scroll-margin-top: var(--nav-height);
+}
+.sheet p:last-child { margin-bottom: 0; }
+
+/* Sections that haven't been redesigned yet: plain sheets on the same grid */
+.section {
+  margin-top: var(--u);
+  padding: 40px 37px;   /* keeps the OurHouse preview at its 726px */
+  background: var(--sheet);
+}
+.section > :last-child { margin-bottom: 0; }
+.footer { border: 0; background: var(--sheet); }
+
+/* ---------- About ---------- */
+.about { --poster-size: calc(3 * var(--u)); }
+.poster-about {
+  --block: var(--accent);
+  top: 0;
+  left: 0;
+  width: calc(12 * var(--u));
+  height: calc(4 * var(--u));
+  padding: var(--u) 0 0 var(--u);
+}
+.poster-about::after { clip-path: inset(0 0 0 calc(5 * var(--u))); }
+.about-text, .about-lists { position: absolute; }
+.about-lists { top: calc(var(--lists) * var(--u)); }
+.about-lists .subheading:first-child { margin-top: 0; }
+
+/* ---------- Research ---------- */
+.research { --poster-size: calc(3.2 * var(--u)); }
+.poster-research { --block: var(--ink); }
+.research-years { position: absolute; }
+
+/* ---------- Wide ---------- */
+[data-layout='wide'] .layout {
+  display: grid;
+  grid-template-columns: repeat(30, var(--u));
+  gap: 0;
+  align-items: start;
+}
+[data-layout='wide'] .profile { grid-area: 1 / 1 / 2 / 12; z-index: 1; }
+[data-layout='wide'] .layout main { display: contents; }
+[data-layout='wide'] .layout main > * { grid-column: 11 / 31; }
+[data-layout='wide'] .layout main > .about { grid-area: 1 / 13 / 2 / 31; }
+[data-layout='wide'] .layout main > .research { grid-column: 5 / 31; margin-top: calc(-1 * var(--u)); }
+
+[data-layout='wide'] .about-text {
+  top: calc(5 * var(--u));
+  left: calc(5 * var(--u));
+  width: calc(12 * var(--u));
+}
+[data-layout='wide'] .about-lists { left: var(--u); width: calc(11 * var(--u)); }
+[data-layout='wide'] .research-years {
+  top: calc(3 * var(--u));
+  left: calc(7 * var(--u));
+  width: calc(18 * var(--u));
+}
+
+/* Reads upwards. Turned half a circle, so the block on the left is the element's right half. */
+[data-layout='wide'] .poster-research {
+  top: 0;
+  left: 0;
+  width: calc(6 * var(--u));
+  height: calc(17 * var(--u));
+  line-height: calc(6 * var(--u));
+  text-align: center;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+[data-layout='wide'] .poster-research::after { line-height: inherit; clip-path: inset(0 0 0 50%); }
+
+/* ---------- One column ---------- */
+:root:not([data-layout='wide']) { --nav-height: 48px; --text-pad: 40px; }
+:root[data-layout='phone'] { --text-pad: 24px; }
+:root:not([data-layout='wide']) :is(.about-text, .about-lists, .research-years) {
+  left: var(--text-pad);
+  right: var(--text-pad);
+}
+:root:not([data-layout='wide']) .about-text { top: calc(6 * var(--u)); max-width: 68ch; }
+:root:not([data-layout='wide']) .research-years { top: calc(5 * var(--u)); }
+
+/* The block covers the top half of the letters, the sheet the bottom half */
+:root:not([data-layout='wide']) .poster-research {
+  top: 0;
+  left: 0;
+  width: calc((var(--cols) - 4) * var(--u));
+  height: calc(4 * var(--u));
+  padding-left: var(--text-pad);
+  line-height: calc(4 * var(--u));
+}
+:root:not([data-layout='wide']) .poster-research::after { line-height: inherit; clip-path: inset(0 0 50% 0); }
+[data-layout='mid'] .research { --poster-size: calc(2.4 * var(--u)); }
+
+[data-layout='mid'] .site-nav-inner { width: auto; margin-right: 40px; }
+
+[data-layout='phone'] .layout { width: auto; }
+[data-layout='phone'] .site-nav-inner { width: auto; padding-left: 24px; }
+[data-layout='phone'] :is(.about, .research) { --poster-size: 48px; }
+[data-layout='phone'] .poster-about { padding-left: var(--text-pad); }
+[data-layout='phone'] .section { padding: 40px 24px; }

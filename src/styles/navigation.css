@@ -2,8 +2,7 @@
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--surface);
-  border-bottom: 1px solid var(--rule);
+  background: var(--accent);   /* a solid strip of the pattern */
   font-family: var(--mono);
   font-size: var(--text-label);
   font-weight: 500;
@@ -35,7 +34,7 @@
   align-items: center;
   gap: 0.5ch;
   padding: 0 var(--space-3);
-  color: var(--ink);
+  color: var(--on-accent);
   white-space: nowrap;
 }
 .site-nav a:hover { text-decoration: none; }
@@ -46,7 +45,7 @@
   }
 }
 /* Inside the bar, because the scrolling row would cut off an outer outline */
-.site-nav :focus-visible { outline-offset: -5px; }
+.site-nav :focus-visible { outline-color: currentColor; outline-offset: -5px; }
 
 .site-nav .site-nav-name { padding-left: 0; font-weight: 800; }
 .site-nav .site-nav-name:focus-visible { outline-offset: -2px; }
@@ -56,20 +55,18 @@
 .site-nav nav a::before {
   content: counter(link, decimal-leading-zero);
   content: counter(link, decimal-leading-zero) / '';
-  color: var(--muted);
 }
+/* The current section swaps the two colours */
 .site-nav nav a[aria-current] {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--sheet);
+  color: var(--accent);
 }
-.site-nav nav a[aria-current]::before { color: inherit; }
-.site-nav nav a[aria-current]:focus-visible { outline-color: var(--on-accent); }
 
 .site-nav button {
   justify-content: center;
   min-width: 72px;
   margin-left: var(--space-3);
-  border: 1px solid var(--rule);
+  border: 1px solid var(--on-accent);
   border-width: 0 1px;
   background: none;
   font: inherit;
@@ -88,15 +85,13 @@
 .background-toggle svg { width: 10px; height: 10px; fill: currentColor; }
 
 /* Only the icon fits beside the links here */
-@media (max-width: 1100px) {
-  .site-nav .background-toggle { min-width: 44px; }
-  .background-toggle-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
+:root:not([data-layout='wide']) .site-nav .background-toggle { min-width: 44px; }
+:root:not([data-layout='wide']) .background-toggle-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 @media (max-width: 800px) {

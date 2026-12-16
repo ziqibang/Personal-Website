@@ -8,6 +8,7 @@ import './styles/profile.css'
 import './styles/file-tab.css'
 import './styles/research.css'
 import './styles/background.css'
+import './styles/composition.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

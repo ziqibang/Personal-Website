@@ -1,69 +1,93 @@
+/* The ID card. Sizes are in grid units, matching the shapes in Sidebar.jsx. */
 .profile {
-  position: sticky;
-  align-self: start;
+  --name-size: calc(4.3 * var(--u));
+  --name-line: calc(3.75 * var(--u));
+  --name-cut: calc(10 * var(--u));      /* where the name changes blocks */
+  --name-drop: calc(3 * var(--u));      /* where that block starts, from the top of the name */
+  --portrait: calc(4 * var(--u));
+  position: relative;
+  color: var(--on-accent);
 }
-.profile-photo {
-  display: block;
-  width: 180px;
-  height: 180px;
-  margin-bottom: var(--space-5);
-  border: 1px solid var(--rule);
-  object-fit: cover;
-}
-.profile-initials {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--paper);
-  color: var(--muted);
-  font: 500 1.5rem/1 var(--mono);
-}
-.profile-name {
-  margin-bottom: var(--space-4);
-  font: 800 clamp(2rem, 5vw, 3.5rem)/1 var(--mono);
+.profile a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.profile a:hover { text-decoration-thickness: 2px; }
+.profile a:focus-visible { outline-color: currentColor; }
+
+.profile-tab { position: relative; padding-top: 40px; }
+.profile-tab .file-tab-rule { border: 0; }
+.profile-tab .file-tab { --tab-fill: var(--accent); --tab-line: var(--accent); --tab-text: var(--on-accent); --tab-height: 40px; }
+.profile-tab a { padding: 12px 0; }
+
+/* Painted twice, like the poster titles: here for the card, and in ::after for the second block */
+.profile-name, .profile-name::after {
+  margin: 0;
+  font: 800 var(--name-size)/var(--name-line) var(--mono);
   letter-spacing: -0.03em;
 }
-/* The cursor block */
+.profile-name {
+  position: relative;
+  width: calc(15 * var(--u));
+  height: calc(10 * var(--u));
+  padding-left: calc(var(--u) - 6px);   /* so the cut goes through the n's stem, not along it */
+  color: inherit;
+}
 .profile-name::after {
+  content: attr(data-text);
+  content: attr(data-text) / '';
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  background: var(--sheet);
+  color: var(--accent);
+  clip-path: inset(var(--name-drop) 0 var(--u) var(--name-cut));
+}
+/* The cursor */
+.profile-name::before {
   content: '';
-  display: inline-block;
-  width: 0.5em;
-  height: 0.12em;
-  margin-left: 0.08em;
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--name-line) * 1.5 + var(--name-size) * 0.25);
+  left: calc(var(--u) + var(--name-size) * 2.87);
+  width: calc(var(--name-size) * 0.28);
+  height: calc(var(--name-size) * 0.11);
   background: var(--accent);
 }
-.profile-role { margin-bottom: var(--space-5); }
-.profile a {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-.profile a:hover { text-decoration-thickness: 2px; }
+
+.profile-id { position: relative; display: flex; gap: calc(var(--u) / 2); padding-left: var(--u); }
+.profile-role { margin: 0; }
+.portrait { position: relative; flex-shrink: 0; width: var(--portrait); height: var(--portrait); outline: 1px solid var(--on-accent); }
+.portrait canvas { display: block; width: 100%; height: 100%; }
+.portrait i { position: absolute; width: 8px; height: 8px; margin: -4px; background: var(--on-accent); }
+.portrait i:nth-of-type(1) { top: 0; left: 0; }
+.portrait i:nth-of-type(2) { top: 0; right: 0; }
+.portrait i:nth-of-type(3) { bottom: 0; left: 0; }
+.portrait i:nth-of-type(4) { bottom: 0; right: 0; }
 
 .profile-details {
-  margin: 0;
+  position: relative;
+  width: calc(10 * var(--u));
+  margin: var(--u) var(--u) 0;
   padding: 0;
-  border-top: 1px solid var(--rule);
   list-style: none;
   font-size: var(--text-small);
   line-height: 1.5;
 }
-.profile-details li {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-3);
-  padding: var(--space-2) 0;
-  border-bottom: 1px solid var(--rule-soft);
-  overflow-wrap: anywhere;
-}
-.profile-label {
-  flex: 0 0 8ch;
-  color: var(--muted);
-  font: 500 var(--text-label)/1.3 var(--mono);
-}
+.profile-details li { display: flex; align-items: center; gap: var(--space-3); min-height: 40px; border-top: 1px solid; overflow-wrap: anywhere; }
+.profile-label { flex: 0 0 8ch; font: 500 var(--text-label)/1.3 var(--mono); }
 
-@media (max-width: 900px) {
-  .profile-photo { width: 96px; height: 96px; }
-  .profile-details li { align-items: center; min-height: 44px; padding: 0; }
-  .profile-details a { display: flex; align-items: center; min-height: 44px; }
+[data-layout='wide'] .profile, [data-layout='mid'] .profile { height: calc(21 * var(--u)); }
+
+[data-layout='phone'] .profile {
+  --name-size: 100px;
+  --name-line: 90px;
+  --name-cut: calc(11 * var(--u));
+  --name-drop: calc(4 * var(--u));
+  --portrait: 100px;
+  height: calc(28 * var(--u));
 }
+[data-layout='phone'] .profile-tab { padding-top: 20px; }
+[data-layout='phone'] .profile-name { width: calc(18 * var(--u)); height: calc(12 * var(--u)); }
+[data-layout='phone'] .profile-name::after { clip-path: inset(var(--name-drop) 0 calc(2 * var(--u)) var(--name-cut)); }
+[data-layout='phone'] .profile-id { gap: 16px; padding-left: 24px; }
+[data-layout='phone'] .profile-details { width: auto; margin: 20px 24px 0; }
+[data-layout='phone'] .profile-details li { min-height: 44px; }
+[data-layout='phone'] .profile-details a { padding: 12px 0; }

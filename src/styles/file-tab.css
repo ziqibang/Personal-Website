@@ -8,15 +8,16 @@
   --tab-fill: var(--ink);
   --tab-line: var(--ink);
   --tab-text: var(--paper);
+  --tab-height: 2rem;
   display: flex;
-  height: 2rem;
+  height: var(--tab-height);
   color: var(--tab-text);
   font: 500 var(--text-label)/1.3 var(--mono);
   font-variant-numeric: tabular-nums;
 }
 .file-tab-end {
   flex-shrink: 0;
-  width: 1.125rem;
+  width: calc(var(--tab-height) * 18 / 32);   /* the proportions of the drawing */
   height: 100%;
   fill: var(--tab-fill);
 }
