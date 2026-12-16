@@ -1,4 +1,4 @@
-/* Basics, and the styles for the OurHouse preview and the sketches.
+/* Basics, and how the project previews work.
    Colours, fonts and everything else are in styles/. */
 
 /* ---------- Basics ---------- */
@@ -42,22 +42,7 @@ p { margin: 0 0 1rem; }
 }
 .card p { margin: 0; }
 
-/* ---------- Buttons (OurHouse preview and sketches) ---------- */
-.button {
-  padding: 0.25rem 0.7rem;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--bg);
-  color: var(--text);
-  font: inherit;
-  font-size: 0.8rem;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.button:hover { border-color: var(--accent); text-decoration: none; }
-.button-primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
-
-/* ---------- OurHouse preview ---------- */
+/* ---------- Project previews ---------- */
 .preview {
   margin: 1rem 0;
   border: 1px solid var(--border);
@@ -91,54 +76,4 @@ p { margin: 0 0 1rem; }
   height: 800px;
   border: 0;
   transform-origin: top left;
-}
-
-/* ---------- Sketches (p5.js) ---------- */
-.sketch-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem 1.5rem;
-  align-items: start;
-}
-.sketch { min-width: 0; }
-.sketch-wide { grid-column: 1 / -1; }
-.sketch-screen {
-  position: relative;
-  overflow: hidden;
-  margin-bottom: 0.75rem;
-  border-radius: 8px;
-  background: var(--surface);
-}
-.sketch-screen iframe {
-  position: absolute;
-  top: 0;
-  left: 0;
-  border: 0;
-  transform-origin: top left;
-}
-.sketch-start {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-}
-.sketch-loading { pointer-events: none; }
-.sketch-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
-  margin-bottom: 0.15rem;
-}
-.sketch-head .button { margin: -0.3rem 0; } /* so the text below doesn't move when Stop appears */
-.sketch h3 { font-size: 1.05rem; font-weight: 600; margin: 0; }
-.sketch p { margin: 0; }
-.sketch .sketch-start p, .sketch .sketch-credit { color: var(--muted); font-size: 0.85rem; }
-@media (max-width: 600px) {
-  .sketch-grid { grid-template-columns: 1fr; }
 }

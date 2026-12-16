@@ -89,7 +89,7 @@ export const projects = [
 // p5.js sketches. Each one's files go in public/sketches/<id>/, starting from its index.html.
 // id: the name of that folder
 // width, height: the size passed to createCanvas() (any size works if it uses windowWidth/windowHeight)
-// Optional: camera / microphone (asks for a click before starting), wide (full row),
+// Optional: camera / microphone (asks for a click before starting),
 // heavy (runs apart from the page so it can't slow it down; only for sketches that load no files),
 // loadingNote (shown until the sketch draws its first picture),
 // credit (for forks; url links to the original)
@@ -100,7 +100,6 @@ export const sketches = [
     description: 'A kaleidoscopic pattern of flowers and stars, drawn by a fragment shader.',
     width: 960,
     height: 540,
-    wide: true,
     credit: { title: 'Shader Template (p5.js 2.3)', author: 'Golan Levin', url: 'https://openprocessing.org/@golan/3038198' },
   },
   {

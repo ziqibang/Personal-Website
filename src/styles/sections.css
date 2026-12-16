@@ -123,28 +123,28 @@
 /* The frame around a live demo. At full width it is as wide as the column. */
 .card .preview { margin: 24px 0 0; border-color: var(--rule); border-radius: 0; }
 .card .preview-bar { flex-wrap: wrap; gap: 8px 12px; padding: 8px 12px; border-color: var(--rule); background: var(--paper); font-size: var(--text-date); }
-.card .button {
+
+/* ---------- Buttons: project previews and sketches ---------- */
+.button {
   display: inline-flex;
   align-items: center;
   min-height: 36px;
   padding: 0 12px;
-  border-color: var(--rule);
-  border-radius: 0;
+  border: 1px solid var(--rule);
   background: var(--sheet);
   color: var(--ink);
   font: 500 var(--text-label)/1.3 var(--mono);
+  white-space: nowrap;
+  cursor: pointer;
 }
-.card .button-primary { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.button:hover { text-decoration: none; }
+.button-primary { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
 @media (hover: hover) {
-  .card .button:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .button:hover { text-decoration: underline; text-underline-offset: 4px; }
 }
-
-/* ---------- Sketches ---------- */
-/* Only the sheet and its title are restyled here. The sketches keep their own text size. */
-#sketches { font-size: 1rem; }
 
 @media (max-width: 720px) {
   .section-title { margin-bottom: 24px; padding: 8px 20px 10px var(--sheet-padding); }
   .about-lists, .entry { grid-template-columns: minmax(0, 1fr); }
-  .card .button { min-height: 44px; }
+  .button { min-height: 44px; }
 }

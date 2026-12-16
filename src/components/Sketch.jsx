@@ -5,7 +5,7 @@ const LICENSE = 'https://creativecommons.org/licenses/by-nc-sa/3.0/'
 // One p5.js sketch, running from this site's own copy in public/sketches/<id>/.
 // It is laid out at the sketch's own canvas size, then scaled to fit the column,
 // so the sketch still gets mouse positions in its own pixels.
-export default function Sketch({ id, title, description, width, height, camera, microphone, wide, heavy, loadingNote, credit, paused, started, onStart, onStop, onPress }) {
+export default function Sketch({ id, title, description, width, height, camera, microphone, heavy, loadingNote, credit, paused, waiting, started, onStart, onStop, onPress }) {
   const screenRef = useRef(null)
   const frameRef = useRef(null)
   const [scale, setScale] = useState(0.5)
@@ -50,12 +50,18 @@ export default function Sketch({ id, title, description, width, height, camera, 
     return () => window.removeEventListener('message', onMessage)
   }, [])
 
+  // The label on a paused sketch. Pressing anywhere else on the canvas does the same, through site.js.
+  function play() {
+    onPress()
+    frameRef.current.focus() // so the sketch's own keys work straight away
+  }
+
   const needs = microphone ? 'camera and microphone' : 'camera'
   const allow = ['fullscreen', camera && 'camera', microphone && 'microphone'].filter(Boolean).join('; ')
 
   return (
-    <article className={wide ? 'sketch sketch-wide' : 'sketch'} data-sketch={id}>
-      <div className="sketch-screen" ref={screenRef} style={{ aspectRatio: `${width} / ${height}` }}>
+    <article className="sketch">
+      <div className="sketch-screen" data-sketch={id} ref={screenRef} style={{ aspectRatio: `${width} / ${height}` }}>
         {running && (
           <iframe
             ref={frameRef}
@@ -68,6 +74,13 @@ export default function Sketch({ id, title, description, width, height, camera, 
             sandbox={heavy ? 'allow-scripts' : undefined}
             style={{ width, height, transform: `scale(${scale})` }}
           />
+        )}
+        {waiting && running && drawing && (
+          <div className="sketch-waiting">
+            <button type="button" className="sketch-paused" onClick={play} aria-label={`${title}: paused, click to play`}>
+              Paused, click to play
+            </button>
+          </div>
         )}
         {loadingNote && running && !drawing && (
           <div className="sketch-start sketch-loading" role="status"><p>{loadingNote}</p></div>

@@ -11,7 +11,7 @@ const APP_HEIGHT = 980
 // On phones the scaled-down app is too small to use, so show a picture of it instead
 const SMALL_SCREEN = '(max-width: 800px), (max-height: 500px)'
 
-export default function CmuFencePreview() {
+export default function CmuFencePreview({ paused }) {
   const [isSmall, setIsSmall] = useState(() => window.matchMedia(SMALL_SCREEN).matches)
   const screenRef = useRef(null)
   const frameRef = useRef(null)
@@ -58,7 +58,9 @@ export default function CmuFencePreview() {
             title="CMU Fence demo"
             src={APP}
             loading="lazy"
-            style={{ width: APP_WIDTH, height: APP_HEIGHT, transform: `scale(${scale})` }}
+            // Hidden (paused) while a camera sketch runs; the picture behind it shows instead.
+            // Offscreen, the demo pauses itself.
+            style={{ width: APP_WIDTH, height: APP_HEIGHT, transform: `scale(${scale})`, display: paused ? 'none' : 'block' }}
           />
         )}
       </div>

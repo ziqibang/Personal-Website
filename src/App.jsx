@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Background from './components/Background.jsx'
 import Navbar from './components/Navbar.jsx'
 import NameBlock from './components/NameBlock.jsx'
@@ -11,6 +11,7 @@ import Sketches from './components/Sketches.jsx'
 import Honors from './components/Honors.jsx'
 import Footer from './components/Footer.jsx'
 import useMediaQuery from './background/useMediaQuery.js'
+import { onPageMove, visiblePart } from './visibility.js'
 
 // Remembers the visitor's choice. Storage can be blocked, and then it just isn't remembered.
 const PAUSED_KEY = 'background-paused'
@@ -34,9 +35,17 @@ export default function App() {
     savePaused(!paused)
   }
 
+  // It also rests while a sketch or project demo is mostly on screen, then carries on
+  const [demoOnScreen, setDemoOnScreen] = useState(false)
+  useEffect(() => onPageMove(() => {
+    const demos = [...document.querySelectorAll('.sketch-screen, .preview-screen')]
+    setDemoOnScreen(demos.some((demo) => visiblePart(demo) > 0.5))
+  }), [])
+  const resting = demoOnScreen || cameraSketch !== null
+
   return (
     <>
-      <Background playing={!paused && !reducedMotion} />
+      <Background playing={!paused && !reducedMotion && !resting} />
       {/* With reduced motion the background is always still, so there is nothing to pause */}
       <Navbar background={reducedMotion ? null : { paused, onToggle: togglePaused }} />
       <NameBlock />

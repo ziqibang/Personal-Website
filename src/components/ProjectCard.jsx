@@ -15,7 +15,7 @@ export default function ProjectCard({ title, description, tags, url, demo, pause
         ))}
       </ul>
       {demo === 'ourhouse' && <OurHousePreview paused={paused} />}
-      {demo === 'cmu-fence' && <CmuFencePreview />}
+      {demo === 'cmu-fence' && <CmuFencePreview paused={paused} />}
     </div>
   )
 }

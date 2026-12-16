@@ -1,51 +1,36 @@
 import { useEffect, useRef, useState } from 'react'
 import { sketches } from '../data/content.js'
 import Sketch from './Sketch.jsx'
+import { onPageMove, visiblePart } from '../visibility.js'
 
 // Only one sketch runs at a time: a camera sketch if one is on, otherwise the most visible one.
-// Pressing a paused sketch runs that one instead, for as long as at least half of it is visible.
+// Pressing a paused sketch runs that one instead, until it is mostly scrolled away.
 export default function Sketches({ cameraSketch, setCameraSketch }) {
   const gridRef = useRef(null)
-  const pressed = useRef(null)
-  const chooseRef = useRef(null)
+  const pressed = useRef(null) // { id, least }: it keeps running while at least this much of it is visible
   const [mostVisible, setMostVisible] = useState(null)
 
-  useEffect(() => {
-    const grid = gridRef.current
-    let frame = 0
+  const screenOf = (id) => gridRef.current.querySelector(`[data-sketch="${id}"]`)
+  const percentVisible = (id) => Math.round(visiblePart(screenOf(id)) * 100)
 
-    function choose() {
-      frame = 0
-      const inView = sketches.filter((sketch) => !sketch.camera).map(({ id }) => {
-        const { top, bottom, height } = grid.querySelector(`[data-sketch="${id}"]`).getBoundingClientRect()
-        const visible = (Math.min(bottom, window.innerHeight) - Math.max(top, 0)) / height
-        return { id, visible: Math.round(visible * 100), fromMiddle: Math.abs((top + bottom) / 2 - window.innerHeight / 2) }
-      }).filter((sketch) => sketch.visible > 0)
-      // When two are equally visible, the one nearer the middle of the screen runs
-      inView.sort((a, b) => b.visible - a.visible || a.fromMiddle - b.fromMiddle)
+  function choose() {
+    const inView = sketches.filter((sketch) => !sketch.camera).map(({ id }) => {
+      const { top, bottom } = screenOf(id).getBoundingClientRect()
+      return { id, visible: percentVisible(id), fromMiddle: Math.abs((top + bottom) / 2 - window.innerHeight / 2) }
+    }).filter((sketch) => sketch.visible > 0)
+    // When two are equally visible, the one nearer the middle of the screen runs
+    inView.sort((a, b) => b.visible - a.visible || a.fromMiddle - b.fromMiddle)
 
-      const pick = inView.find((sketch) => sketch.id === pressed.current && sketch.visible >= 50)
-      if (!pick) pressed.current = null
-      setMostVisible((pick ?? inView[0])?.id ?? null)
-    }
-    chooseRef.current = choose
-
-    const update = () => { frame ||= requestAnimationFrame(choose) }
-    const observer = new ResizeObserver(update)
-    observer.observe(document.body)
-    window.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
-    return () => {
-      cancelAnimationFrame(frame)
-      observer.disconnect()
-      window.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
-    }
-  }, [])
+    const pick = inView.find((sketch) => sketch.id === pressed.current?.id && sketch.visible >= pressed.current.least)
+    if (!pick) pressed.current = null
+    setMostVisible((pick ?? inView[0])?.id ?? null)
+  }
+  useEffect(() => onPageMove(choose), [])
 
   function press(id) {
-    pressed.current = id
-    chooseRef.current()
+    pressed.current = { id, least: Math.min(50, percentVisible(id)) }
+    setCameraSketch(null) // turns the camera off, if a camera sketch was running
+    choose()
   }
 
   const running = cameraSketch ?? mostVisible
@@ -53,12 +38,13 @@ export default function Sketches({ cameraSketch, setCameraSketch }) {
     <section id="sketches" className="section">
       <h2 className="section-title">Sketches</h2>
       <p>Creative coding in p5.js.</p>
-      <div className="sketch-grid" ref={gridRef}>
+      <div className="sketch-list" ref={gridRef}>
         {sketches.map((sketch) => (
           <Sketch
             key={sketch.id}
             {...sketch}
             paused={running !== sketch.id}
+            waiting={running !== null && running !== sketch.id}
             started={cameraSketch === sketch.id}
             onStart={() => setCameraSketch(sketch.id)}
             onStop={() => setCameraSketch((current) => (current === sketch.id ? null : current))}
