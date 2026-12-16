@@ -1,3 +1,4 @@
+import CmuFencePreview from './CmuFencePreview.jsx'
 import OurHousePreview from './OurHousePreview.jsx'
 
 export default function ProjectCard({ title, description, tags, url, demo }) {
@@ -14,6 +15,7 @@ export default function ProjectCard({ title, description, tags, url, demo }) {
         ))}
       </ul>
       {demo === 'ourhouse' && <OurHousePreview />}
+      {demo === 'cmu-fence' && <CmuFencePreview />}
     </div>
   )
 }
