@@ -4,7 +4,7 @@ import BackgroundToggle from './BackgroundToggle.jsx'
 import ThemeToggle from './ThemeToggle.jsx'
 
 // Same order as the sections in App.jsx, because the links are numbered
-const sections = ['about', 'research', 'teaching', 'projects', 'sketches', 'honors']
+const sections = ['about', 'research', 'teaching', 'projects', 'creative-work', 'honors']
 
 // A section is current once its top reaches this far below the top of the window
 const READING_LINE = 130
@@ -51,7 +51,7 @@ export default function Navbar({ background }) {
           <nav aria-label="Sections">
             {sections.map((id) => (
               <a key={id} href={`#${id}`} aria-current={id === current ? 'location' : undefined}>
-                {id[0].toUpperCase() + id.slice(1)}
+                {(id[0].toUpperCase() + id.slice(1)).replace('-', ' ')}
               </a>
             ))}
           </nav>

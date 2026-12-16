@@ -26,6 +26,19 @@ export default function App() {
   // The id of the camera sketch that is running, if any. Everything else on the page pauses for it.
   const [cameraSketch, setCameraSketch] = useState(null)
 
+  // While the film plays, the background, sketches and demos pause. Starting it also turns off the camera.
+  const [filmPlaying, setFilmPlaying] = useState(false)
+  useEffect(() => {
+    const start = () => { setFilmPlaying(true); setCameraSketch(null) }
+    const stop = () => setFilmPlaying(false)
+    window.addEventListener('film-start', start)
+    window.addEventListener('film-stop', stop)
+    return () => {
+      window.removeEventListener('film-start', start)
+      window.removeEventListener('film-stop', stop)
+    }
+  }, [])
+
   // The background: the visitor's own pause button
   const [paused, setPaused] = useState(readPaused)
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
@@ -45,7 +58,7 @@ export default function App() {
 
   return (
     <>
-      <Background playing={!paused && !reducedMotion && !resting} />
+      <Background playing={!paused && !reducedMotion && !resting && !filmPlaying} />
       {/* With reduced motion the background is always still, so there is nothing to pause */}
       <Navbar background={reducedMotion ? null : { paused, onToggle: togglePaused }} />
       <NameBlock />
@@ -55,8 +68,8 @@ export default function App() {
           <About />
           <Research />
           <Teaching />
-          <Projects paused={cameraSketch !== null} />
-          <Sketches cameraSketch={cameraSketch} setCameraSketch={setCameraSketch} />
+          <Projects paused={cameraSketch !== null || filmPlaying} />
+          <Sketches filmPlaying={filmPlaying} cameraSketch={cameraSketch} setCameraSketch={setCameraSketch} />
           <Honors />
         </main>
       </div>

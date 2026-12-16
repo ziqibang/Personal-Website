@@ -3,7 +3,7 @@ import { film } from '../data/film.js'
 
 const PLAYER = 'https://www.youtube-nocookie.com'
 const PLAYING = 1
-const STOPPED = [0, 2]   // ended, paused
+const STOPPED = [-1, 0, 2]   // broken off (such as a lost connection), ended, paused
 
 // The rest of the page can listen for these on window, to pause while the film plays:
 // 'film-start' when it starts, 'film-stop' when it pauses, ends or is taken away

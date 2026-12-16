@@ -15,7 +15,7 @@ A restyle of my personal website. It keeps the Google Scholar style layout and g
 - All my existing text, links, dates and credits. The profile photo, if there is one.
 - The light/dark toggle.
 - The OurHouse demo. Restyle only the frame around it, never the app inside.
-- How the sketches run. They stay live on the page with only the canvas visible. (The background in section 6 is a separate copy of one sketch, not part of the Sketches section.)
+- How the sketches run. They stay live on the page with only the canvas visible. (The background in section 6 is a separate copy of one sketch, not part of the Creative work section.)
 
 Use only content that already exists in the repo. Do not invent statistics, skill bars, job titles, clients, testimonials or certifications. If a design element has no real content to fill it, leave it out.
 
@@ -179,7 +179,9 @@ Plain stacked projects, separated by a rule. Each has a title, description, tags
 - The styling is CSS only, because another session is changing the markup.
 - Skip the file tabs for now.
 
-### Sketches
+### Creative work
+The short film comes first, at full column width in 16:9. It loads from YouTube only after a click. The background, sketches and project demos pause while it plays. The p5.js sketches follow below a rule.
+
 **Do not edit the sketch files in this session.** Another session is working on them. They will pick up the new colours and fonts through shared variables. After the two branches are merged, style them like this: canvas first at full column width, a mono title and one line of description below, then the credit in small text. No window frame, title bar or border around the canvas.
 
 ### Footer: the desktop

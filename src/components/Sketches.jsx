@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { sketches } from '../data/content.js'
+import Film from './Film.jsx'
 import Sketch from './Sketch.jsx'
 import { onPageMove, visiblePart } from '../visibility.js'
 
 // Only one sketch runs at a time: a camera sketch if one is on, otherwise the most visible one.
 // Pressing a paused sketch runs that one instead, until it is mostly scrolled away.
-export default function Sketches({ cameraSketch, setCameraSketch }) {
+export default function Sketches({ filmPlaying, cameraSketch, setCameraSketch }) {
   const gridRef = useRef(null)
   const pressed = useRef(null) // { id, least }: it keeps running while at least this much of it is visible
   const [mostVisible, setMostVisible] = useState(null)
@@ -33,10 +34,11 @@ export default function Sketches({ cameraSketch, setCameraSketch }) {
     choose()
   }
 
-  const running = cameraSketch ?? mostVisible
+  const running = cameraSketch ?? (filmPlaying ? null : mostVisible)
   return (
-    <section id="sketches" className="section">
-      <h2 className="section-title">Sketches</h2>
+    <section id="creative-work" className="section">
+      <h2 className="section-title">Creative work</h2>
+      <Film />
       <p>Creative coding in p5.js.</p>
       <div className="sketch-list" ref={gridRef}>
         {sketches.map((sketch) => (
