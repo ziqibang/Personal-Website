@@ -65,7 +65,7 @@ export const honors = [
 ]
 
 // url is optional: leave it out and the title just won't be a link
-// demo is optional: 'ourhouse' shows the live preview from components/OurHousePreview.jsx
+// demo is optional: 'ourhouse' and 'cmu-fence' show the live previews in components/
 export const projects = [
   {
     title: 'OurHouse',
@@ -76,8 +76,10 @@ export const projects = [
   },
   {
     title: 'CMU Fence',
-    description: 'Real-time collaborative digital canvas with room-based multiplayer sessions.',
-    tags: ['React', 'WebSockets', 'Python'],
+    description: "Real-time collaborative pixel canvas inspired by CMU's Fence: enter a room code and paint alongside everyone else in the room. Made at HackCMU Fall 2025 by a team of four.",
+    tags: ['React', 'Firebase'],
+    url: 'https://github.com/cjin3/CMU_Fence',
+    demo: 'cmu-fence',
   },
 ]
 
