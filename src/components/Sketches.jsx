@@ -38,7 +38,7 @@ export default function Sketches({ filmPlaying, cameraSketch, setCameraSketch })
   return (
     <section id="creative-work" className="section">
       <h2 className="section-title">Creative work</h2>
-      <Film />
+      <Film paused={cameraSketch !== null} />
       <p>Creative coding in p5.js.</p>
       <div className="sketch-list" ref={gridRef}>
         {sketches.map((sketch) => (

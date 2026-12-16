@@ -198,8 +198,10 @@ The first visit follows the system setting. After that the visitor's choice is r
 ## 7. Motion
 
 - Tabs, highlights and opening files take 120 to 220ms with an ease-out curve.
-- The background is the one looping decoration. Everything else moves only in response to the visitor. No fade-in on scroll, parallax or custom cursor.
-- With `prefers-reduced-motion`, changes happen instantly and the background is one still frame.
+- The background is the one looping decoration. Everything else moves only in response to the visitor. No fade-in on scroll or parallax.
+- The cursor is a four-point star, with an ink trail when it moves and a ripple of stars and halftone dots on each click. This is the only custom cursor. It uses only `--ink`, `--signal` and a thin black or white outline, and it fades by shrinking, not by going transparent. The trail is gone within 400ms and the ripple within 600ms.
+- The cursor never gets in the way: it is a real CSS cursor, its canvas ignores clicks, and it draws nothing while the mouse is still. Text fields keep the text cursor. Demos, sketches and videos keep their own. Touchscreens don't get it.
+- With `prefers-reduced-motion`, changes happen instantly, the background is one still frame, and the star cursor has no trail or ripple.
 
 ## 8. Phones
 

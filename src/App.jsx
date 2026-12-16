@@ -10,6 +10,7 @@ import Projects from './components/Projects.jsx'
 import Sketches from './components/Sketches.jsx'
 import Honors from './components/Honors.jsx'
 import Footer from './components/Footer.jsx'
+import StarCursor from './components/StarCursor.jsx'
 import useMediaQuery from './background/useMediaQuery.js'
 import { onPageMove, visiblePart } from './visibility.js'
 
@@ -26,7 +27,8 @@ export default function App() {
   // The id of the camera sketch that is running, if any. Everything else on the page pauses for it.
   const [cameraSketch, setCameraSketch] = useState(null)
 
-  // While the film plays, the background, sketches and demos pause. Starting it also turns off the camera.
+  // While the film plays, the background, sketches and demos pause. Starting it also turns off the camera,
+  // and starting a camera sketch pauses the film (see Film.jsx).
   const [filmPlaying, setFilmPlaying] = useState(false)
   useEffect(() => {
     const start = () => { setFilmPlaying(true); setCameraSketch(null) }
@@ -74,6 +76,7 @@ export default function App() {
         </main>
       </div>
       <Footer />
+      <StarCursor />
     </>
   )
 }

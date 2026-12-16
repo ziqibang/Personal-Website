@@ -41,6 +41,10 @@
 
   /* Embedded things keep their own */
   :root :is(iframe, video, embed, object) { cursor: auto; }
+
+  /* The footer folders can be dragged, so they keep the hand */
+  :root a.folder[href] { cursor: grab; }
+  :root a.folder-dragging[href] { cursor: grabbing; }
 }
 
 .star-canvas {

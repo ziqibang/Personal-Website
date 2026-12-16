@@ -10,7 +10,8 @@ const STOPPED = [-1, 0, 2]   // broken off (such as a lost connection), ended, p
 const announce = (name) => window.dispatchEvent(new CustomEvent(name))
 
 // The YouTube player. It only exists after a click, so nothing loads from YouTube before that.
-function Player() {
+// `paused` turning true pauses it. Turning false doesn't start it again: that is up to the visitor.
+function Player({ paused }) {
   const frameRef = useRef(null)
   const [src] = useState(() => `${PLAYER}/embed/${film.youtubeId}?${new URLSearchParams({
     autoplay: 1,
@@ -43,6 +44,10 @@ function Player() {
     }
   }, [])
 
+  useEffect(() => {
+    if (paused) frameRef.current.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), PLAYER)
+  }, [paused])
+
   function onLoad() {
     const frame = frameRef.current
     // Asks the player to start reporting its state
@@ -67,14 +72,14 @@ function Player() {
   )
 }
 
-export default function Film() {
+export default function Film({ paused }) {
   const [opened, setOpened] = useState(false)
   const credits = film.credits.filter(Boolean)
 
   return (
     <article className="film">
       <div className="film-screen">
-        {opened ? <Player /> : (
+        {opened ? <Player paused={paused} /> : (
           <button type="button" className="film-open" onClick={() => setOpened(true)}>
             {film.still && <img src={film.still} alt="" />}
             <span className="film-play">
