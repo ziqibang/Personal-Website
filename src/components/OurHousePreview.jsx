@@ -20,15 +20,24 @@ function useMediaQuery(query) {
   return matches
 }
 
-export default function OurHousePreview() {
+export default function OurHousePreview({ paused }) {
   const isSmall = useMediaQuery(SMALL_SCREEN)
   const screenRef = useRef(null)
   const frameRef = useRef(null)
   const [scale, setScale] = useState(0.5)
   const [page, setPage] = useState('')
+  const [nearScreen, setNearScreen] = useState(true)
 
   useEffect(() => {
     const observer = new ResizeObserver(([entry]) => setScale(entry.contentRect.width / APP_WIDTH))
+    observer.observe(screenRef.current)
+    return () => observer.disconnect()
+  }, [])
+
+  // Its animations would keep running offscreen and slow down the rest of the page, so hide it there.
+  // It is also hidden (paused) while a camera sketch runs; the picture behind it shows instead.
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) => setNearScreen(entries.at(-1).isIntersecting), { rootMargin: '300px 0px' })
     observer.observe(screenRef.current)
     return () => observer.disconnect()
   }, [])
@@ -73,7 +82,7 @@ export default function OurHousePreview() {
             title="OurHouse dashboard demo"
             src={APP}
             loading="lazy"
-            style={{ transform: `scale(${scale})` }}
+            style={{ transform: `scale(${scale})`, display: nearScreen && !paused ? 'block' : 'none' }}
           />
         )}
       </div>

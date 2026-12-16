@@ -279,6 +279,7 @@ p { margin: 0 0 1rem; }
   border: 1px solid var(--border);
   border-radius: 8px;
 }
+.sketch-loading { pointer-events: none; }
 .sketch-head {
   display: flex;
   justify-content: space-between;

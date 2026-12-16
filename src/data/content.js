@@ -83,35 +83,34 @@ export const projects = [
 
 // p5.js sketches. Each one's files go in public/sketches/<id>/, starting from its index.html.
 // id: the name of that folder
-// hosted: set to true once those files are there. Until then, the sketch isn't on the page.
 // width, height: the size passed to createCanvas() (any size works if it uses windowWidth/windowHeight)
 // Optional: camera / microphone (asks for a click before starting), wide (full row),
+// heavy (runs apart from the page so it can't slow it down; only for sketches that load no files),
+// loadingNote (shown until the sketch draws its first picture),
 // credit (for forks; url links to the original)
 export const sketches = [
   {
     id: 3044477,
-    hosted: false,
     title: 'Shader Composition',
     description: 'A kaleidoscopic pattern of flowers and stars, drawn by a fragment shader.',
     width: 960,
     height: 540,
     wide: true,
-    credit: { title: 'Shader Template', author: 'Golan Levin' },
+    credit: { title: 'Shader Template (p5.js 2.3)', author: 'Golan Levin', url: 'https://openprocessing.org/@golan/3038198' },
   },
   {
     id: 3016769,
-    hosted: false,
     title: 'Spider',
     description: 'Your left hand becomes a puppet with fingers for legs. Open your mouth or shake your hand to change its face, and click it to give it your voice, pitched up (wear headphones).',
     width: 640,
     height: 480,
     camera: true,
     microphone: true,
-    credit: { title: 'MediaPipe_2026!', author: 'Golan Levin' },
+    loadingNote: 'Loading, this can take 15 seconds',
+    credit: { title: 'MediaPipe_2026!', author: 'Golan Levin', url: 'https://openprocessing.org/@golan/2760298' },
   },
   {
     id: 3040201,
-    hosted: false,
     title: 'Custom Pixel',
     description: 'Your webcam image, redrawn by about a thousand spiraling pixel stars and their trails.',
     width: 640,
@@ -120,7 +119,6 @@ export const sketches = [
   },
   {
     id: 3000016,
-    hosted: true,
     title: 'Freestyle Rhythm Loop',
     description: 'A 15-second loop of shooting stars over grass and rippling water.',
     width: 640,
@@ -128,10 +126,10 @@ export const sketches = [
   },
   {
     id: 3051810,
-    hosted: false,
     title: 'Feedback Loop',
     description: 'A drawing that reads itself before each new burst, then grows spikes into its emptiest spot. Click it, then press R for a new drawing or Space to pause.',
     width: 816,
     height: 1056,
+    heavy: true,
   },
 ]

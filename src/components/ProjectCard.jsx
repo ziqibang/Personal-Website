@@ -1,6 +1,6 @@
 import OurHousePreview from './OurHousePreview.jsx'
 
-export default function ProjectCard({ title, description, tags, url, demo }) {
+export default function ProjectCard({ title, description, tags, url, demo, paused }) {
   return (
     <div className="card">
       <h3>
@@ -13,7 +13,7 @@ export default function ProjectCard({ title, description, tags, url, demo }) {
           <li key={tag}>{tag}</li>
         ))}
       </ul>
-      {demo === 'ourhouse' && <OurHousePreview />}
+      {demo === 'ourhouse' && <OurHousePreview paused={paused} />}
     </div>
   )
 }

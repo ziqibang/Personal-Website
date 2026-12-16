@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import Navbar from './components/Navbar.jsx'
 import Sidebar from './components/Sidebar.jsx'
 import About from './components/About.jsx'
@@ -9,6 +10,9 @@ import Honors from './components/Honors.jsx'
 import Footer from './components/Footer.jsx'
 
 export default function App() {
+  // The id of the camera sketch that is running, if any. Everything else on the page pauses for it.
+  const [cameraSketch, setCameraSketch] = useState(null)
+
   return (
     <>
       <Navbar />
@@ -18,8 +22,8 @@ export default function App() {
           <About />
           <Research />
           <Teaching />
-          <Projects />
-          <Sketches />
+          <Projects paused={cameraSketch !== null} />
+          <Sketches cameraSketch={cameraSketch} setCameraSketch={setCameraSketch} />
           <Honors />
         </main>
       </div>

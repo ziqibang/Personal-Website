@@ -66,26 +66,30 @@ function draw() {
   noStroke();
   fill(20, 30, 20);
   rect(0, 400, width, 40);
-  stroke(25, 40, 25);
-  strokeWeight(2);
-  for (let blade of grass) {
-    let wind = sin(gt * TWO_PI + blade.phase) * 2;
-    line(blade.x, 400, blade.x + wind, 400 - blade.h);
-  }
+  drawGrass();
 
   // 3. LAKE
   drawLake(gt);
 
   // Increment our custom counter
-  t++;
+  t += min(deltaTime, 100) * 60 / 1000; // 60 steps per second at any frame rate
 }
 
-function keyPressed() {
-  if (key === 's' || key === 'S') {
-    t = 0; // RESET animation to the start
-    // Save 15 seconds (900 frames) starting from this reset point
-    saveGif('seamless_night_lake.gif', 15);
+// The grass repeats every 60 steps, so each of those pictures is drawn once and then reused
+let grassFrames = [];
+function drawGrass() {
+  let f = floor(t) % grassDuration;
+  if (!grassFrames[f]) {
+    let g = createGraphics(width, 40);
+    g.stroke(25, 40, 25);
+    g.strokeWeight(2);
+    for (let blade of grass) {
+      let wind = sin(f / grassDuration * TWO_PI + blade.phase) * 2;
+      g.line(blade.x, 30, blade.x + wind, 30 - blade.h);
+    }
+    grassFrames[f] = g;
   }
+  image(grassFrames[f], 0, 370);
 }
 
 function drawLake(gt) {

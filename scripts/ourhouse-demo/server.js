@@ -877,7 +877,11 @@
   }
   load()
   save()
-  const html = pages[name](query)
+  let html = pages[name](query)
+  // The portfolio page shouldn't download the 6 MB effects script for a page with no effects on it, like the dashboard
+  if (isPreview && !html.redirect && !/id="(beams|antigravity|grainient)-root"/.test(html)) {
+    html = html.replace(/<script src="static\/ourhouse\/js\/beams\.js"><\/script>/, '')
+  }
   if (html.redirect) location.replace(html.redirect)
   else if (window.top === window && (name === 'login.html' || name === 'register.html')) {
     // Opened in its own tab: add the demo bar, which says not to use a real password
