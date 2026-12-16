@@ -26,7 +26,7 @@
   --paper: #F4F4F1;
   --surface: #FFFFFF;
   --ink: #0A0A0A;
-  --muted: #55554F;
+  --muted: #3D3D38;
   --rule: #0A0A0A;
   --rule-soft: #C9C9C2;
   --accent: #0B2BF0;
@@ -49,7 +49,7 @@
   --space-8: 72px;
 
   --quick: 150ms ease-out;
-  --nav-height: 40px;
+  --nav-height: 48px;
 
   /* Older names still used by index.css, pointed at the new values */
   --bg: var(--paper);
@@ -66,8 +66,8 @@
   --paper: #0A0A0A;
   --surface: #151311;
   --ink: #F3EFE6;
-  --muted: #A8A299;
-  --rule: #6B645B;
+  --muted: #C9C3B8;
+  --rule: #F3EFE6;
   --rule-soft: #35302B;
   --accent: #FF4A12;
   --on-accent: #0A0A0A;

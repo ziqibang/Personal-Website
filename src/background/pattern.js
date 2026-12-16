@@ -4,7 +4,7 @@
 // the two colours come from the theme, and the save-a-GIF key is gone.
 
 // How long one full loop takes. This is the only speed setting.
-export const LOOP_SECONDS = 20
+export const LOOP_SECONDS = 30
 
 // Reads the two colours set in styles/background.css
 function readColors(p) {

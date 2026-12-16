@@ -1,0 +1,148 @@
+/* The page: my name across the top, then a narrow profile beside the sections.
+   The pattern shows only in the side margins and the gaps.
+   Loaded last, so it can adjust the layout from index.css. */
+
+:root {
+  --page: min(1160px, 100% - 80px);
+  --gap: 40px;
+  --sheet-padding: 40px;
+  --title-size: 2.75rem;
+  --text-body: 1.0625rem;      /* 17px */
+  --text-date: 0.9375rem;      /* 15px */
+  --outline: 1px;              /* around the sheets */
+  --measure: 31.5em;           /* about 70 characters */
+}
+
+:root[data-theme='dark'] { --outline: 2px; }   /* black on black needs a firmer edge */
+
+.container { max-width: none; padding: 0; }
+.layout, .name-block, .site-nav-inner { width: var(--page); margin-inline: auto; }
+.layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: var(--gap);
+  padding: 32px 0 var(--gap);
+}
+.layout main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); align-content: start; }
+
+/* ---------- My name: the one loud moment ---------- */
+/* Solid accent with a paper border, so it stands apart from the pattern */
+.name-block, .profile {
+  padding: 8px;
+  border: var(--outline) solid var(--rule);
+  background: var(--paper);
+}
+.name-block { margin-top: 24px; }
+.name-block-inner { container-type: inline-size; overflow: hidden; background: var(--accent); }
+
+.name, .name::after {
+  margin: 0;
+  color: var(--on-accent);
+  font: 800 var(--name-size)/1 var(--mono);
+  letter-spacing: -0.03em;
+}
+.name {
+  --name-size: min(172px, 14.8cqi);
+  --pad: 0.16em;
+  --cut: 4.98em;         /* where the colours swap: inside the stem of the n */
+  --cut-top: 0.12em;
+  position: relative;
+  padding: 0.04em 0 0.1em var(--pad);
+}
+.name::after {
+  content: attr(data-text);
+  content: attr(data-text) / '';   /* don't read it twice */
+  position: absolute;
+  inset: 0 0 -1px;   /* 1px extra, so no sliver of accent shows below */
+  padding: inherit;
+  background: var(--sheet);
+  color: var(--accent);
+  clip-path: inset(var(--cut-top) 0 0 calc(var(--pad) + var(--cut)));
+}
+/* The cursor */
+.name::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  bottom: 0.28em;
+  left: calc(var(--pad) + 5.76em);
+  width: 0.28em;
+  height: 0.11em;
+  background: var(--accent);
+}
+
+/* ---------- Sheets: calm and solid ---------- */
+.sheet {
+  position: relative;
+  scroll-margin-top: calc(var(--nav-height) + 24px);
+  font-size: var(--text-body);
+  line-height: 1.6;
+}
+.sheet-shape {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  fill: var(--sheet);
+  stroke: var(--rule);
+  stroke-width: var(--outline);
+  pointer-events: none;
+}
+.sheet-title {
+  position: relative;
+  width: fit-content;
+  margin: 0;
+  padding: 10px 24px 12px;
+  background: var(--ink);
+  color: var(--sheet);
+  font: 800 var(--title-size)/1 var(--mono);
+}
+.sheet-body { position: relative; padding: 32px var(--sheet-padding) var(--sheet-padding); }
+.sheet-body > p { max-width: var(--measure); }
+.sheet-body > :last-child, .sheet-body p:last-child { margin-bottom: 0; }
+
+.about-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; margin-top: 28px; }
+.about-lists h3 { margin: 0 0 6px; font: 700 1.0625rem/1.6 var(--sans); }
+.about-lists ul { margin: 0; padding-left: 1.2rem; }
+
+/* Sections that haven't been redesigned yet: the same plain sheet */
+.section {
+  scroll-margin-top: calc(var(--nav-height) + 24px);
+  padding: 36px;   /* keeps the OurHouse preview about 726px wide */
+  border: var(--outline) solid var(--rule);
+  background: var(--sheet);
+}
+.section > :last-child { margin-bottom: 0; }
+.footer { border-top-color: var(--rule); background: var(--sheet); }
+
+/* ---------- One column ---------- */
+@media (max-width: 1000px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 720px) {
+  :root {
+    --page: calc(100% - 16px);
+    --gap: 20px;
+    --sheet-padding: 32px;
+    --title-size: 2rem;
+  }
+  .name-block { margin-top: 12px; }
+  .layout { padding-top: var(--gap); }
+
+  /* Two lines, with the second block behind the end of the second one */
+  .name {
+    --name-size: min(150px, 28.4cqi);
+    --cut: 2.128em;
+    --cut-top: 0.84em;
+    padding-right: 1em;   /* too narrow for both words, so the second goes below */
+    padding-bottom: 0.2em;
+  }
+  .name, .name::after { line-height: 0.9; }
+  .name::before { bottom: 0.335em; left: calc(var(--pad) + 2.91em); }
+
+  .sheet-title { padding: 8px 20px 10px 32px; }
+  .sheet-body { padding-top: 24px; }
+  .about-lists { grid-template-columns: 1fr; }
+  .section { padding: 32px; }
+}

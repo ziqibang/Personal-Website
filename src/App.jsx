@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Background from './components/Background.jsx'
 import Navbar from './components/Navbar.jsx'
+import NameBlock from './components/NameBlock.jsx'
 import Sidebar from './components/Sidebar.jsx'
 import About from './components/About.jsx'
 import Research from './components/Research.jsx'
@@ -34,6 +35,7 @@ export default function App() {
       <Background playing={!paused && !reducedMotion} />
       {/* With reduced motion the background is always still, so there is nothing to pause */}
       <Navbar background={reducedMotion ? null : { paused, onToggle: togglePaused }} />
+      <NameBlock />
       <div className="container layout">
         <Sidebar />
         <main>

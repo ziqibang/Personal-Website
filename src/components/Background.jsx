@@ -4,7 +4,7 @@ import { LOOP_SECONDS, startPattern } from '../background/pattern.js'
 // The same self-hosted p5 that the sketches use, so it only downloads once
 const P5_URL = `${import.meta.env.BASE_URL}sketches/lib/p5-2.3.2.min.js`
 
-// For comparing speeds while developing: /?loop=5, /?loop=10, /?loop=20.
+// For comparing speeds while developing: /?loop=10, /?loop=20.
 // The built site always uses LOOP_SECONDS.
 const tryout = import.meta.env.DEV ? Number(new URLSearchParams(window.location.search).get('loop')) : 0
 const loopSeconds = tryout > 0 ? tryout : LOOP_SECONDS

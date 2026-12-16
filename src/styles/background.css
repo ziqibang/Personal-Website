@@ -3,12 +3,11 @@
 :root {
   --pattern-blue: var(--accent);
   --pattern-white: #FFFFFF;
-  --sheet: var(--pattern-white);   /* the sheets are the pattern's own white... */
+  --sheet: var(--surface);
 }
 :root[data-theme='dark'] {
   --pattern-blue: var(--paper);
   --pattern-white: var(--accent);
-  --sheet: var(--pattern-blue);    /* ...and in the dark theme, its black */
 }
 
 /* ---------- The canvas ---------- */
