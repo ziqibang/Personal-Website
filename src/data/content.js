@@ -65,15 +65,73 @@ export const honors = [
 ]
 
 // url is optional: leave it out and the title just won't be a link
+// demo is optional: 'ourhouse' shows the live preview from components/OurHousePreview.jsx
 export const projects = [
   {
     title: 'OurHouse',
     description: 'Full-stack web app deployed on AWS EC2 (Nginx, Gunicorn, MySQL). Led frontend design and development for a team of four.',
     tags: ['Django', 'React', 'AWS'],
+    url: 'https://github.com/ziqibang/OurHouse',
+    demo: 'ourhouse',
   },
   {
     title: 'CMU Fence',
     description: 'Real-time collaborative digital canvas with room-based multiplayer sessions.',
     tags: ['React', 'WebSockets', 'Python'],
+  },
+]
+
+// p5.js sketches. Each one's files go in public/sketches/<id>/, starting from its index.html.
+// id: the name of that folder
+// hosted: set to true once those files are there. Until then, the sketch isn't on the page.
+// width, height: the size passed to createCanvas() (any size works if it uses windowWidth/windowHeight)
+// Optional: camera / microphone (asks for a click before starting), wide (full row),
+// credit (for forks; url links to the original)
+export const sketches = [
+  {
+    id: 3044477,
+    hosted: false,
+    title: 'Shader Composition',
+    description: 'A kaleidoscopic pattern of flowers and stars, drawn by a fragment shader.',
+    width: 960,
+    height: 540,
+    wide: true,
+    credit: { title: 'Shader Template', author: 'Golan Levin' },
+  },
+  {
+    id: 3016769,
+    hosted: false,
+    title: 'Spider',
+    description: 'Your left hand becomes a puppet with fingers for legs. Open your mouth or shake your hand to change its face, and click it to give it your voice, pitched up (wear headphones).',
+    width: 640,
+    height: 480,
+    camera: true,
+    microphone: true,
+    credit: { title: 'MediaPipe_2026!', author: 'Golan Levin' },
+  },
+  {
+    id: 3040201,
+    hosted: false,
+    title: 'Custom Pixel',
+    description: 'Your webcam image, redrawn by about a thousand spiraling pixel stars and their trails.',
+    width: 640,
+    height: 480,
+    camera: true,
+  },
+  {
+    id: 3000016,
+    hosted: true,
+    title: 'Freestyle Rhythm Loop',
+    description: 'A 15-second loop of shooting stars over grass and rippling water.',
+    width: 640,
+    height: 640,
+  },
+  {
+    id: 3051810,
+    hosted: false,
+    title: 'Feedback Loop',
+    description: 'A drawing that reads itself before each new burst, then grows spikes into its emptiest spot. Click it, then press R for a new drawing or Space to pause.',
+    width: 816,
+    height: 1056,
   },
 ]

@@ -8,7 +8,7 @@ export default function Projects() {
       <div className="project-grid">
         {projects.map((project) => (
           <ProjectCard key = {project.title} title = {project.title}
-          description = {project.description} tags={project.tags} url={project.url} />
+          description = {project.description} tags={project.tags} url={project.url} demo={project.demo} />
         ))}
       </div>
     </section>

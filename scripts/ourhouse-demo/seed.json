@@ -1,0 +1,69 @@
+{
+  "me": 1,
+  "users": [
+    { "id": 1, "username": "robin", "email": "robin@example.com", "bio": "Plant parent of nine", "photo": "robin.svg" },
+    { "id": 2, "username": "jules", "email": "jules@example.com", "bio": "Will cook for dishes", "photo": "jules.svg" },
+    { "id": 3, "username": "sage", "email": "sage@example.com", "bio": "Early bird, loud kettle", "photo": "" },
+    { "id": 4, "username": "kit", "email": "kit@example.com", "bio": "", "photo": "" },
+    { "id": 5, "username": "marlow", "email": "marlow@example.com", "bio": "", "photo": "" },
+    { "id": 6, "username": "wren", "email": "wren@example.com", "bio": "", "photo": "" }
+  ],
+  "house": {
+    "id": 128,
+    "name": "Maple Street House",
+    "activities": "movies",
+    "graphic_state": {
+      "sky_theme": "#D49D40",
+      "activity_types": ["Board games", "Pizza night"],
+      "activity_button_state": {
+        "movies": { "key": "movies", "label": "Movie Nights", "xRive": 219, "yRive": -71, "colorPosition": 4 },
+        "board games": { "key": "Board games", "label": "Board games", "xRive": 0, "yRive": -230, "colorPosition": 3 },
+        "pizza night": { "key": "Pizza night", "label": "Pizza night", "xRive": 135, "yRive": 186, "colorPosition": 2 }
+      },
+      "decor_state": {
+        "TableVisibility": { "kind": "boolean", "value": true },
+        "ChairLeftVisibility": { "kind": "boolean", "value": true },
+        "ChairRightVisibility": { "kind": "boolean", "value": true },
+        "BottomRoomCouchVisibility": { "kind": "boolean", "value": true },
+        "BottomRoomLampVisibility": { "kind": "boolean", "value": true }
+      }
+    }
+  },
+  "members": [
+    { "id": 1, "user": 1, "role": "admin" },
+    { "id": 2, "user": 2, "role": "housemate" },
+    { "id": 3, "user": 3, "role": "housemate" },
+    { "id": 4, "user": 4, "role": "housemate" }
+  ],
+  "activities": { "movies": 6, "Board games": 4, "Pizza night": 3 },
+  "pending": [
+    { "id": 1, "user": 5, "type": "outgoing" },
+    { "id": 2, "user": 6, "type": "incoming" }
+  ],
+  "otherHouse": { "id": 207, "name": "Juniper Loft", "activities": "cooking", "owner": 6 },
+  "tasks": [
+    { "title": "Deep clean the oven", "status": "done", "user": 1, "by": 1, "due": [-31, "18:00"], "completed": [-31, "15:20"] },
+    { "title": "Fix squeaky door", "status": "done", "user": 1, "by": 1, "completed": [-30, "11:05"] },
+    { "title": "Mow the lawn", "status": "done", "user": 2, "by": 2, "completed": [-29, "10:30"] },
+    { "title": "Clean the gutters", "status": "done", "user": 3, "by": 3, "completed": [-23, "14:00"] },
+    { "title": "Vacuum living room", "status": "done", "user": 1, "by": 1, "due": [-22, "20:00"], "completed": [-21, "09:15"] },
+    { "title": "Restock paper towels", "status": "done", "user": 4, "by": 4, "completed": [-22, "17:45"] },
+    { "title": "Wipe down counters", "status": "done", "user": 1, "by": 1, "due": [-15, "21:00"], "completed": [-15, "19:40"] },
+    { "title": "Laundry day", "status": "done", "user": 2, "by": 2, "completed": [-15, "16:10"] },
+    { "title": "Scrub the bathtub", "status": "done", "user": 1, "by": 1, "completed": [-14, "12:30"] },
+    { "title": "Sweep the porch", "status": "done", "user": 3, "by": 3, "completed": [-9, "08:50"] },
+    { "title": "Take out recycling", "status": "done", "user": 1, "by": 1, "due": [-8, "07:00"], "completed": [-9, "21:10"] },
+    { "title": "Clean out the fridge", "status": "done", "user": 1, "by": 1, "completed": [-8, "18:25"] },
+    { "title": "Buy groceries", "status": "done", "user": 1, "by": 1, "completed": [-1, "17:30"], "thisWeek": true, "photo": "groceries.svg" },
+    { "title": "Empty dishwasher", "status": "done", "user": 2, "by": 2, "completed": [-1, "08:40"], "thisWeek": true, "photo": "dishes.svg" },
+    { "title": "Change the bedsheets", "status": "done", "user": 1, "by": 1, "completed": [-1, "10:15"], "thisWeek": true, "photo": "laundry.svg" },
+    { "title": "Water the plants", "status": "todo", "user": 1, "due": [-1, "18:00"], "repeat": "week", "thisWeek": true },
+    { "title": "Mop the kitchen floor", "status": "todo", "user": 1, "due": [1, "17:00"], "thisWeek": true },
+    { "title": "Take out trash", "status": "todo", "user": 1, "due": [2, "20:30"], "repeat": "week", "thisWeek": true },
+    { "title": "Tidy the shoe rack", "status": "todo", "user": 1 },
+    { "title": "Fold the towels", "status": "pending", "user": 1, "by": 1, "due": [1, "12:00"], "thisWeek": true, "photo": "laundry.svg" },
+    { "title": "Dust the shelves", "status": "todo", "user": 3, "due": [1, "19:00"], "thisWeek": true },
+    { "title": "Cook Friday dinner", "status": "todo", "user": 2, "due": [2, "18:30"], "thisWeek": true },
+    { "title": "Wash the dishes", "status": "pending", "user": 2, "by": 2, "due": [2, "21:00"], "thisWeek": true, "photo": "dishes.svg" }
+  ]
+}
