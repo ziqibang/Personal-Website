@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import Background from './components/Background.jsx'
 import Navbar from './components/Navbar.jsx'
 import Sidebar from './components/Sidebar.jsx'
 import About from './components/About.jsx'
@@ -7,11 +9,31 @@ import Projects from './components/Projects.jsx'
 import Sketches from './components/Sketches.jsx'
 import Honors from './components/Honors.jsx'
 import Footer from './components/Footer.jsx'
+import useMediaQuery from './background/useMediaQuery.js'
+
+// Remembers the visitor's choice. Storage can be blocked, and then it just isn't remembered.
+const PAUSED_KEY = 'background-paused'
+function readPaused() {
+  try { return localStorage.getItem(PAUSED_KEY) === 'true' } catch { return false }
+}
+function savePaused(paused) {
+  try { localStorage.setItem(PAUSED_KEY, paused) } catch { /* not remembered */ }
+}
 
 export default function App() {
+  const [paused, setPaused] = useState(readPaused)
+  const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
+
+  function togglePaused() {
+    setPaused(!paused)
+    savePaused(!paused)
+  }
+
   return (
     <>
-      <Navbar />
+      <Background playing={!paused && !reducedMotion} />
+      {/* With reduced motion the background is always still, so there is nothing to pause */}
+      <Navbar background={reducedMotion ? null : { paused, onToggle: togglePaused }} />
       <div className="container layout">
         <Sidebar />
         <main>
