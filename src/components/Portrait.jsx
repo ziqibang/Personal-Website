@@ -1,22 +1,24 @@
 import { useEffect, useRef } from 'react'
 import { addCrop } from '../background/pattern.js'
 
-const DOT = 5    // size of one halftone cell, in CSS pixels
+const DOTS = 100 // halftone dots across the photo
 const ZOOM = 1.6 // how much the pattern crop is enlarged
 
 function fitToScreen(canvas) {
-  canvas.width = canvas.height = Math.round(canvas.clientWidth * Math.min(window.devicePixelRatio, 2))
+  canvas.width = canvas.height = Math.round(canvas.clientWidth * Math.min(window.devicePixelRatio, 3))
 }
 
 // The photo in the theme's two pattern colours: the lighter the spot, the bigger the dot
 function drawHalftone(canvas, photo) {
   fitToScreen(canvas)
-  const cells = Math.round(canvas.clientWidth / DOT)
+  const cells = DOTS
   const small = document.createElement('canvas')
   small.width = small.height = cells
   const reader = small.getContext('2d')
-  const side = Math.min(photo.width, photo.height)
-  reader.drawImage(photo, (photo.width - side) / 2, (photo.height - side) / 2, side, side, 0, 0, cells, cells)
+  reader.imageSmoothingQuality = 'high'
+  const { naturalWidth: width, naturalHeight: height } = photo
+  const side = Math.min(width, height)
+  reader.drawImage(photo, (width - side) / 2, (height - side) / 2, side, side, 0, 0, cells, cells)
   const pixels = reader.getImageData(0, 0, cells, cells).data
 
   const styles = getComputedStyle(document.documentElement)
@@ -38,24 +40,27 @@ function drawHalftone(canvas, photo) {
   pen.fill()
 }
 
-// The square on the ID card. Shows profile.photo as a halftone, or the live pattern without one.
+// The framed square on the profile. My photo, with its halftone exactly on top:
+// the CSS fades the halftone out on hover, and hides it on touchscreens.
+// Without a photo it shows the live pattern.
 export default function Portrait({ photo, name }) {
-  const ref = useRef(null)
+  const canvasRef = useRef(null)
+  const photoRef = useRef(null)
 
   useEffect(() => {
-    const canvas = ref.current
+    const canvas = canvasRef.current
     if (!photo) return addCrop(canvas, ZOOM)
 
-    const image = new Image()
-    const draw = () => image.naturalWidth && drawHalftone(canvas, image)
-    image.onload = draw
-    image.src = photo
+    const image = photoRef.current
+    const draw = () => image.naturalWidth && canvas.clientWidth && drawHalftone(canvas, image)
+    draw()
+    image.addEventListener('load', draw)
     const resizer = new ResizeObserver(draw)
     resizer.observe(canvas)
     const themeWatcher = new MutationObserver(draw)
     themeWatcher.observe(document.documentElement, { attributeFilter: ['data-theme'] })
     return () => {
-      image.onload = null
+      image.removeEventListener('load', draw)
       resizer.disconnect()
       themeWatcher.disconnect()
     }
@@ -63,7 +68,8 @@ export default function Portrait({ photo, name }) {
 
   return (
     <div className="portrait">
-      <canvas ref={ref} {...(photo ? { role: 'img', 'aria-label': name } : { 'aria-hidden': true })} />
+      {photo && <img ref={photoRef} src={photo} alt={`Portrait of ${name}`} />}
+      <canvas ref={canvasRef} className={photo ? 'portrait-halftone' : undefined} aria-hidden="true" />
       <i /><i /><i /><i />
     </div>
   )

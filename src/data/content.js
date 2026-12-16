@@ -11,9 +11,9 @@ export const profile = {
   about: [
     'My research is in human-AI interaction and AI governance: how people evaluate, contest, and govern AI systems, especially where AI meets creative work, creators\' rights, and privacy.',
   ],
-  // Put a photo in the /public folder and set this to '/your-file.jpg'.
-  // Leave it empty ('') to show your initials instead.
-  photo: '',
+  // A square photo in public/images. It shows as a halftone, and plain on hover and on touchscreens.
+  // Leave it empty ('') to show the live pattern instead.
+  photo: '/images/abby-xiong.jpg',
   interests: ['Human-AI interaction', 'AI governance', 'Creative work and creators\' rights', 'Privacy'],
   links: [
     { label: 'GitHub', url: 'https://github.com/ziqibang' },

@@ -100,14 +100,14 @@
 
 /* ---------- Short laptop screens ---------- */
 /* A smaller name, so my email and links are still on the first screen */
-@media (min-width: 1001px) and (max-height: 760px) {
-  .name { --name-size: 144px; }
+@media (min-width: 1001px) and (max-height: 784px) {
+  .name { --name-size: 112px; }
 }
-@media (min-width: 1001px) and (max-height: 680px) {
+@media (min-width: 1001px) and (max-height: 719px) {
   .name-block { margin-top: 16px; }
   .layout { padding-top: 24px; }
   .name { --name-size: 88px; }
   .profile-card { padding-top: 12px; }
   .profile-role { margin: 8px 0; }
-  .portrait { width: 80px; height: 80px; }
+  .portrait { --side: clamp(80px, 100vh - 500px, 160px); width: var(--side); height: var(--side); }
 }

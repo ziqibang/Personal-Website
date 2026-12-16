@@ -154,7 +154,7 @@ The one loud moment. A large `--accent` block across the top with my name on one
 A solid `--accent` card with `--on-accent` text and the same 8px `--paper` border. Its folder tab holds the school link.
 
 - It stays visible while scrolling on desktop, so my email is always on screen. It must fit in a 1280 by 600 window without scrolling, so the name gets smaller on short screens.
-- The framed square shows a live, enlarged crop of the pattern. It is the only window onto the pattern. Setting `photo` in `content.js` replaces it with that photo as a two-colour halftone.
+- The framed square holds my photo, about 160px wide on desktop and smaller on short screens and phones. It shows as a two-colour halftone and crossfades to the plain photo on hover, in 200ms and without moving. Touchscreens (`hover: none`) always show the plain photo. The halftone must be fine enough to recognize my face. Without a photo, the square shows a live crop of the pattern.
 - Contact details are plain, labelled links.
 
 ### About
