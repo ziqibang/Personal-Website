@@ -1,32 +1,31 @@
 /* The star cursor, and the canvas that StarCursor.jsx draws its trail and ripple on.
 
-   Each star is a 32px image with its click point at 16 16, the exact centre. Keep it at 32px:
-   browsers refuse bigger cursors near the edge of the window. The images can't read CSS
-   variables, so their colours are written out in them (%23 means #). The outline is a bigger
-   star behind the first, not a stroke, because a stroke would blunt the points. */
+   Each star is a 48px image with its click point at 24 24, the exact centre. Chrome goes back
+   to the normal arrow or hand wherever the image would cross the edge of the window. Each star
+   has a 32px copy (click point 16 16), so that only happens in the last 16px, not the last 24.
+
+   The images can't read CSS variables, so their colours are written out in them (%23 means #).
+   From the back they are three stars: the white outline, the blue outline, then the fill. The
+   outlines are bigger stars, not strokes, because a stroke would blunt the points. */
 
 :root {
-  --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath fill='%23FFFFFF' d='M16 0C17.6 14.4 17.6 14.4 32 16 17.6 17.6 17.6 17.6 16 32 14.4 17.6 14.4 17.6 0 16 14.4 14.4 14.4 14.4 16 0Z'/%3E%3Cpath fill='%230A0A0A' d='M16 3.2C17.02 14.98 17.02 14.98 28.8 16 17.02 17.02 17.02 17.02 16 28.8 14.98 17.02 14.98 17.02 3.2 16 14.98 14.98 14.98 14.98 16 3.2Z'/%3E%3C/svg%3E");
-  --star-active: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath fill='%230A0A0A' d='M16 0C17.6 14.4 17.6 14.4 32 16 17.6 17.6 17.6 17.6 16 32 14.4 17.6 14.4 17.6 0 16 14.4 14.4 14.4 14.4 16 0Z'/%3E%3Cpath fill='%23D6F53F' d='M16 3.2C17.02 14.98 17.02 14.98 28.8 16 17.02 17.02 17.02 17.02 16 28.8 14.98 17.02 14.98 17.02 3.2 16 14.98 14.98 14.98 14.98 16 3.2Z'/%3E%3C/svg%3E");
+  --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3CradialGradient id='g' gradientUnits='userSpaceOnUse' cx='24' cy='24' r='16'%3E%3Cstop stop-color='%23FFFFFF'/%3E%3Cstop offset='1' stop-color='%230B2BF0'/%3E%3C/radialGradient%3E%3Cpath fill='%23FFFFFF' d='M24 0C30 20.4 27.6 18 48 24 27.6 30 30 27.6 24 48 18 27.6 20.4 30 0 24 20.4 18 18 20.4 24 0Z'/%3E%3Cpath fill='%230B2BF0' d='M24 4C29.4 22 26 18.6 44 24 26 29.4 29.4 26 24 44 18.6 26 22 29.4 4 24 22 18.6 18.6 22 24 4Z'/%3E%3Cpath fill='url(%23g)' d='M24 8C26 20 28 22 40 24 28 26 26 28 24 40 22 28 20 26 8 24 20 22 22 20 24 8Z'/%3E%3C/svg%3E");
+  --star-small: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 48 48'%3E%3CradialGradient id='g' gradientUnits='userSpaceOnUse' cx='24' cy='24' r='16'%3E%3Cstop stop-color='%23FFFFFF'/%3E%3Cstop offset='1' stop-color='%230B2BF0'/%3E%3C/radialGradient%3E%3Cpath fill='%23FFFFFF' d='M24 0C30 20.4 27.6 18 48 24 27.6 30 30 27.6 24 48 18 27.6 20.4 30 0 24 20.4 18 18 20.4 24 0Z'/%3E%3Cpath fill='%230B2BF0' d='M24 4C29.4 22 26 18.6 44 24 26 29.4 29.4 26 24 44 18.6 26 22 29.4 4 24 22 18.6 18.6 22 24 4Z'/%3E%3Cpath fill='url(%23g)' d='M24 8C26 20 28 22 40 24 28 26 26 28 24 40 22 28 20 26 8 24 20 22 22 20 24 8Z'/%3E%3C/svg%3E");
+  --star-active: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath fill='%23FFFFFF' d='M24 0C30 20.4 27.6 18 48 24 27.6 30 30 27.6 24 48 18 27.6 20.4 30 0 24 20.4 18 18 20.4 24 0Z'/%3E%3Cpath fill='%230B2BF0' d='M24 4C29.4 22 26 18.6 44 24 26 29.4 29.4 26 24 44 18.6 26 22 29.4 4 24 22 18.6 18.6 22 24 4Z'/%3E%3Cpath fill='%23D6F53F' d='M24 8C26 20 28 22 40 24 28 26 26 28 24 40 22 28 20 26 8 24 20 22 22 20 24 8Z'/%3E%3C/svg%3E");
+  --star-active-small: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 48 48'%3E%3Cpath fill='%23FFFFFF' d='M24 0C30 20.4 27.6 18 48 24 27.6 30 30 27.6 24 48 18 27.6 20.4 30 0 24 20.4 18 18 20.4 24 0Z'/%3E%3Cpath fill='%230B2BF0' d='M24 4C29.4 22 26 18.6 44 24 26 29.4 29.4 26 24 44 18.6 26 22 29.4 4 24 22 18.6 18.6 22 24 4Z'/%3E%3Cpath fill='%23D6F53F' d='M24 8C26 20 28 22 40 24 28 26 26 28 24 40 22 28 20 26 8 24 20 22 22 20 24 8Z'/%3E%3C/svg%3E");
 
   /* For the trail and ripple */
-  --star-ink: #0A0A0A;
+  --star-fill: #0B2BF0;
   --star-edge: #FFFFFF;
-  --star-signal: #D6F53F;
-  --star-signal-edge: #0A0A0A;
 }
 
 :root[data-theme='dark'] {
-  --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath fill='%230A0A0A' d='M16 0C17.6 14.4 17.6 14.4 32 16 17.6 17.6 17.6 17.6 16 32 14.4 17.6 14.4 17.6 0 16 14.4 14.4 14.4 14.4 16 0Z'/%3E%3Cpath fill='%23F3EFE6' d='M16 3.2C17.02 14.98 17.02 14.98 28.8 16 17.02 17.02 17.02 17.02 16 28.8 14.98 17.02 14.98 17.02 3.2 16 14.98 14.98 14.98 14.98 16 3.2Z'/%3E%3C/svg%3E");
-  --star-active: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath fill='%230A0A0A' d='M16 0C17.6 14.4 17.6 14.4 32 16 17.6 17.6 17.6 17.6 16 32 14.4 17.6 14.4 17.6 0 16 14.4 14.4 14.4 14.4 16 0Z'/%3E%3Cpath fill='%23FFE84A' d='M16 3.2C17.02 14.98 17.02 14.98 28.8 16 17.02 17.02 17.02 17.02 16 28.8 14.98 17.02 14.98 17.02 3.2 16 14.98 14.98 14.98 14.98 16 3.2Z'/%3E%3C/svg%3E");
-
-  --star-ink: #F3EFE6;
-  --star-edge: #0A0A0A;
-  --star-signal: #FFE84A;
+  --star-active: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath fill='%23FFFFFF' d='M24 0C30 20.4 27.6 18 48 24 27.6 30 30 27.6 24 48 18 27.6 20.4 30 0 24 20.4 18 18 20.4 24 0Z'/%3E%3Cpath fill='%230B2BF0' d='M24 4C29.4 22 26 18.6 44 24 26 29.4 29.4 26 24 44 18.6 26 22 29.4 4 24 22 18.6 18.6 22 24 4Z'/%3E%3Cpath fill='%23FFE84A' d='M24 8C26 20 28 22 40 24 28 26 26 28 24 40 22 28 20 26 8 24 20 22 22 20 24 8Z'/%3E%3C/svg%3E");
+  --star-active-small: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 48 48'%3E%3Cpath fill='%23FFFFFF' d='M24 0C30 20.4 27.6 18 48 24 27.6 30 30 27.6 24 48 18 27.6 20.4 30 0 24 20.4 18 18 20.4 24 0Z'/%3E%3Cpath fill='%230B2BF0' d='M24 4C29.4 22 26 18.6 44 24 26 29.4 29.4 26 24 44 18.6 26 22 29.4 4 24 22 18.6 18.6 22 24 4Z'/%3E%3Cpath fill='%23FFE84A' d='M24 8C26 20 28 22 40 24 28 26 26 28 24 40 22 28 20 26 8 24 20 22 22 20 24 8Z'/%3E%3C/svg%3E");
 }
 
 @media (hover: hover) and (pointer: fine) {
-  :root { cursor: var(--star) 16 16, auto; }
+  :root { cursor: var(--star) 24 24, var(--star-small) 16 16, auto; }
 
   /* :root makes these win over a component's own "cursor: pointer" */
   :root :is(input, textarea, [contenteditable='true']) { cursor: text; }
@@ -35,9 +34,9 @@
     a[href], button, summary, select, label[for], [role='button'],
     input:is([type='button'], [type='submit'], [type='reset'], [type='checkbox'], [type='radio'],
       [type='range'], [type='color'], [type='file'], [type='image'])
-  ) { cursor: var(--star-active) 16 16, pointer; }
+  ) { cursor: var(--star-active) 24 24, var(--star-active-small) 16 16, pointer; }
 
-  :root :is(button, select, input):disabled { cursor: var(--star) 16 16, auto; }
+  :root :is(button, select, input):disabled { cursor: var(--star) 24 24, var(--star-small) 16 16, auto; }
 
   /* Embedded things keep their own */
   :root :is(iframe, video, embed, object) { cursor: auto; }

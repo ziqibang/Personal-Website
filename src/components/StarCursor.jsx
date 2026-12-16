@@ -8,7 +8,7 @@ import '../styles/cursor.css'
 const TRAIL_STARS = 8        // 6 to 10 looks right
 const TRAIL_LENGTH = 320     // the longest the trail can stretch, in px
 const TRAIL_TIME = 350       // ms for the trail to catch up with the mouse (keep under 400)
-const TRAIL_STAR_SIZE = 11   // centre to tip of the biggest trail star, in px
+const TRAIL_STAR_SIZE = 14   // centre to tip of the biggest trail star, in px
 const RIPPLE_STARS = 12      // alternating long and short, so keep it even
 const RIPPLE_SIZE = 90       // nothing is drawn further than this from the click, in px
 const RIPPLE_TIME = 550      // ms (keep under 600)
@@ -19,7 +19,7 @@ const REAL_MOUSE = '(hover: hover) and (pointer: fine)'
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
 const OWN_CURSOR = 'iframe, video, embed, object'   // these keep their own cursors
 const STEP = 4      // px between the points the trail is drawn through
-const PINCH = 0.08  // how far out the star's sides bulge. The same shape as in cursor.css.
+const PINCH = 0.1   // how far out the star's sides bulge
 
 const clamp = (value) => Math.min(Math.max(value, 0), 1)
 const mix = (a, b, t) => a + (b - a) * t
@@ -52,11 +52,11 @@ function starPath(x, y, ux, uy, vx, vy) {
   return path
 }
 
-// Solid shapes with a 1px edge, so they show on any background.
+// Solid shapes with a thin white edge, so they show on any background.
 // All the edges go first, so shapes that touch join up.
-function drawShapes(ctx, paths, fill, edge) {
-  ctx.strokeStyle = edge
-  ctx.fillStyle = fill
+function drawShapes(ctx, paths, colours) {
+  ctx.strokeStyle = colours.edge
+  ctx.fillStyle = colours.fill
   paths.forEach((path) => ctx.stroke(path))
   paths.forEach((path) => ctx.fill(path))
 }
@@ -150,7 +150,7 @@ function drawTrail(ctx, points, now, colours) {
     const gap = (index - last) * STEP
     const fullSize = TRAIL_STAR_SIZE * (1 - 0.8 * ((i - 1) / (TRAIL_STARS - 1)))
     // Stars too close to the cursor or to each other shrink away, so they never pile up
-    const size = fullSize * clamp((index * STEP - 8) / 16) * clamp(gap / (fullSize * 1.3))
+    const size = fullSize * clamp((index * STEP - 12) / 16) * clamp(gap / (fullSize * 1.3))
     const width = size * 0.2
     if (gap > 1) links.push(linkPath(samples, last, index, lastWidth, width))
     if (size > 0.5) {
@@ -169,7 +169,7 @@ function drawTrail(ctx, points, now, colours) {
     last = index
     lastWidth = width
   }
-  drawShapes(ctx, [...links, ...stars], colours.ink, colours.edge)
+  drawShapes(ctx, [...links, ...stars], colours)
 }
 
 function drawRipple(ctx, { x, y, time }, now, colours) {
@@ -180,9 +180,9 @@ function drawRipple(ctx, { x, y, time }, now, colours) {
   for (let ring = 0; ring < RIPPLE_RINGS; ring++) {
     const delay = 0.1 + ring * 0.1
     const ringTime = clamp((t - delay) / (1 - delay))
-    const dotSize = (2.6 - ring * 0.4) * Math.sin(Math.PI * Math.sqrt(ringTime))
+    const dotSize = (3 - ring * 0.45) * Math.sin(Math.PI * Math.sqrt(ringTime))
     if (dotSize < 0.2) continue
-    const radius = RIPPLE_SIZE * mix(0.12, 0.54 - ring * 0.13, easeOut(ringTime))
+    const radius = RIPPLE_SIZE * mix(0.18, 0.53 - ring * 0.12, easeOut(ringTime))
     const count = 24 - ring * 6
     for (let i = 0; i < count; i++) {
       const angle = ((i + (ring % 2) / 2) / count) * 2 * Math.PI
@@ -192,30 +192,25 @@ function drawRipple(ctx, { x, y, time }, now, colours) {
       dots.arc(dotX, dotY, dotSize, 0, 2 * Math.PI)
     }
   }
-  drawShapes(ctx, [dots], colours.ink, colours.edge)
+  drawShapes(ctx, [dots], colours)
 
-  // The stars: long ones in ink, short ones in the highlight colour
-  const long = []
-  const short = []
+  // The stars
+  const stars = []
   const size = Math.min(1, t * 6) * (1 - t ** 3)
   if (size < 0.03) return
   for (let i = 0; i < RIPPLE_STARS; i++) {
     const isLong = i % 2 === 0
-    const along = RIPPLE_SIZE * (isLong ? 0.2 : 0.11) * size
-    const across = RIPPLE_SIZE * (isLong ? 0.07 : 0.08) * size
-    // The outer tip, plus its 1px edge, stops at RIPPLE_SIZE
-    const end = isLong ? RIPPLE_SIZE - 1 - RIPPLE_SIZE * 0.2 : RIPPLE_SIZE * 0.68
-    const distance = mix(RIPPLE_SIZE * 0.2, end, easeOut(t))
+    const along = RIPPLE_SIZE * (isLong ? 0.23 : 0.13) * size
+    const across = RIPPLE_SIZE * (isLong ? 0.08 : 0.09) * size
+    // Set so that the outer tips never pass RIPPLE_SIZE
+    const distance = RIPPLE_SIZE * mix(0.25, isLong ? 0.82 : 0.73, easeOut(t))
     const angle = (i / RIPPLE_STARS) * 2 * Math.PI - Math.PI / 2
     const cos = Math.cos(angle)
     const sin = Math.sin(angle)
-    const star = starPath(x + cos * distance, y + sin * distance,
-      cos * along, sin * along, -sin * across, cos * across)
-    if (isLong) long.push(star)
-    else short.push(star)
+    stars.push(starPath(x + cos * distance, y + sin * distance,
+      cos * along, sin * along, -sin * across, cos * across))
   }
-  drawShapes(ctx, long, colours.ink, colours.edge)
-  drawShapes(ctx, short, colours.signal, colours.signalEdge)
+  drawShapes(ctx, stars, colours)
 }
 
 // Runs the canvas. Returns a function that stops it.
@@ -226,8 +221,7 @@ function startDrawing(canvas) {
   let ripples = []
   let frame = 0
   let ended = false     // the mouse left the page, so its next move starts a new trail
-  let colours
-  let theme
+  let colours           // read again each time drawing starts
 
   function resize() {
     const scale = Math.min(window.devicePixelRatio, 2)
@@ -236,25 +230,22 @@ function startDrawing(canvas) {
     canvas.style.width = `${canvas.width / scale}px`
     canvas.style.height = `${canvas.height / scale}px`
     ctx.setTransform(scale, 0, 0, scale, 0, 0)
-    ctx.lineWidth = 2   // half of it is under the fill, so the edge is 1px
+    ctx.lineWidth = 2.5   // half of it is under the fill, so the edge is 1.25px
     ctx.lineJoin = 'round'
   }
 
   function readColours() {
-    theme = root.dataset.theme
     const style = getComputedStyle(root)
     const read = (name) => style.getPropertyValue(name).trim()
     colours = {
-      ink: read('--star-ink'),
+      fill: read('--star-fill'),
       edge: read('--star-edge'),
-      signal: read('--star-signal'),
-      signalEdge: read('--star-signal-edge'),
     }
   }
 
   function draw(now) {
     frame = 0
-    if (!colours || theme !== root.dataset.theme) readColours()
+    if (!colours) readColours()
     ctx.clearRect(0, 0, window.innerWidth, window.innerHeight)
 
     ripples = ripples.filter((ripple) => now - ripple.time < RIPPLE_TIME)
@@ -267,6 +258,7 @@ function startDrawing(canvas) {
 
     // Nothing left: the canvas is clear, and no more frames until the mouse does something
     if (points.length || ripples.length) wake()
+    else colours = undefined
   }
   function wake() {
     frame ||= requestAnimationFrame(draw)
