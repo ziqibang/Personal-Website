@@ -1,7 +1,7 @@
 import CmuFencePreview from './CmuFencePreview.jsx'
 import OurHousePreview from './OurHousePreview.jsx'
 
-export default function ProjectCard({ title, description, tags, url, demo, paused }) {
+export default function ProjectCard({ title, description, tags, url, demo, running, hidden, onUse }) {
   return (
     <div className="card">
       <h3>
@@ -14,8 +14,8 @@ export default function ProjectCard({ title, description, tags, url, demo, pause
           <li key={tag}>{tag}</li>
         ))}
       </ul>
-      {demo === 'ourhouse' && <OurHousePreview paused={paused} />}
-      {demo === 'cmu-fence' && <CmuFencePreview paused={paused} />}
+      {demo === 'ourhouse' && <OurHousePreview running={running} hidden={hidden} onUse={onUse} />}
+      {demo === 'cmu-fence' && <CmuFencePreview running={running} hidden={hidden} onUse={onUse} />}
     </div>
   )
 }

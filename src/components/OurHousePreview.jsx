@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import useDemoFrame from '../demoFrame.js'
 
 // The OurHouse demo lives in public/ourhouse (see scripts/ourhouse-demo to rebuild it).
 // This shows its dashboard at full desktop size, scaled down to fit the column.
@@ -20,24 +21,16 @@ function useMediaQuery(query) {
   return matches
 }
 
-export default function OurHousePreview({ paused }) {
+// running: whether it may animate. hidden: the picture shows instead (while the film or a camera sketch runs).
+export default function OurHousePreview({ running, hidden, onUse }) {
   const isSmall = useMediaQuery(SMALL_SCREEN)
   const screenRef = useRef(null)
-  const frameRef = useRef(null)
   const [scale, setScale] = useState(0.5)
   const [page, setPage] = useState('')
-  const [nearScreen, setNearScreen] = useState(true)
+  const { frameRef, near } = useDemoFrame({ screenRef, src: APP, running, onUse })
 
   useEffect(() => {
     const observer = new ResizeObserver(([entry]) => setScale(entry.contentRect.width / APP_WIDTH))
-    observer.observe(screenRef.current)
-    return () => observer.disconnect()
-  }, [])
-
-  // Its animations would keep running offscreen and slow down the rest of the page, so hide it there.
-  // It is also hidden (paused) while a camera sketch runs; the picture behind it shows instead.
-  useEffect(() => {
-    const observer = new IntersectionObserver((entries) => setNearScreen(entries.at(-1).isIntersecting), { rootMargin: '300px 0px' })
     observer.observe(screenRef.current)
     return () => observer.disconnect()
   }, [])
@@ -52,7 +45,8 @@ export default function OurHousePreview({ paused }) {
   }, [])
 
   function reset() {
-    const app = frameRef.current.contentWindow
+    const app = frameRef.current?.contentWindow
+    if (!app) return
     app.OurHouseDemo?.reset()
     app.location.replace(APP)
   }
@@ -72,17 +66,15 @@ export default function OurHousePreview({ paused }) {
         <a className="button button-primary preview-open" href={`${DEMO}index.html`}>Open full demo</a>
       </div>
       {/* The picture also shows while the live version loads */}
-      <div className="preview-screen" ref={screenRef} style={{ backgroundImage: `url(${picture})` }}>
+      <div className="preview-screen" data-runs={isSmall ? undefined : 'ourhouse'} ref={screenRef} style={{ backgroundImage: `url(${picture})` }}>
         {isSmall ? (
           <img src={picture} alt="OurHouse dashboard: an illustrated house next to a weekly task board" width="100%" />
-        ) : (
+        ) : near && (
           <iframe
             ref={frameRef}
             name="ourhouse-preview"
             title="OurHouse dashboard demo"
-            src={APP}
-            loading="lazy"
-            style={{ transform: `scale(${scale})`, display: nearScreen && !paused ? 'block' : 'none' }}
+            style={{ transform: `scale(${scale})`, visibility: hidden ? 'hidden' : 'visible' }}
           />
         )}
       </div>

@@ -61,7 +61,7 @@ export default function Sketch({ id, title, description, width, height, camera, 
 
   return (
     <article className="sketch">
-      <div className="sketch-screen" data-sketch={id} ref={screenRef} style={{ aspectRatio: `${width} / ${height}` }}>
+      <div className="sketch-screen" data-runs={camera ? undefined : id} ref={screenRef} style={{ aspectRatio: `${width} / ${height}` }}>
         {running && (
           <iframe
             ref={frameRef}

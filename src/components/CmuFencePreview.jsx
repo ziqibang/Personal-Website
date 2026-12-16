@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import useDemoFrame from '../demoFrame.js'
 
 // The CMU Fence demo lives in public/cmu-fence (see scripts/cmu-fence-demo to rebuild it).
 // Like OurHousePreview, this runs the app at desktop size, scaled down to fit the column.
@@ -11,10 +12,10 @@ const APP_HEIGHT = 980
 // On phones the scaled-down app is too small to use, so show a picture of it instead
 const SMALL_SCREEN = '(max-width: 800px), (max-height: 500px)'
 
-export default function CmuFencePreview({ paused }) {
+export default function CmuFencePreview({ running, hidden, onUse }) {
   const [isSmall, setIsSmall] = useState(() => window.matchMedia(SMALL_SCREEN).matches)
   const screenRef = useRef(null)
-  const frameRef = useRef(null)
+  const { frameRef, near } = useDemoFrame({ screenRef, src: APP, running, onUse })
   const [scale, setScale] = useState(0.5)
 
   useEffect(() => {
@@ -31,7 +32,8 @@ export default function CmuFencePreview({ paused }) {
   }, [])
 
   function reset() {
-    const app = frameRef.current.contentWindow
+    const app = frameRef.current?.contentWindow
+    if (!app) return
     app.CmuFenceDemo?.reset()
     app.location.replace(APP)
   }
@@ -47,20 +49,17 @@ export default function CmuFencePreview({ paused }) {
       {/* The picture also shows while the live version loads */}
       <div
         className="preview-screen"
+        data-runs={isSmall ? undefined : 'cmu-fence'}
         ref={screenRef}
         style={{ aspectRatio: `${APP_WIDTH} / ${APP_HEIGHT}`, background: `#0f1724 url(${picture}) center / cover` }}
       >
         {isSmall ? (
           <img src={picture} alt="CMU Fence: a shared pixel board with a painted fence, a cat and a sun" width="100%" />
-        ) : (
+        ) : near && (
           <iframe
             ref={frameRef}
             title="CMU Fence demo"
-            src={APP}
-            loading="lazy"
-            // Hidden (paused) while a camera sketch runs; the picture behind it shows instead.
-            // Offscreen, the demo pauses itself.
-            style={{ width: APP_WIDTH, height: APP_HEIGHT, transform: `scale(${scale})`, display: paused ? 'none' : 'block' }}
+            style={{ width: APP_WIDTH, height: APP_HEIGHT, transform: `scale(${scale})`, visibility: hidden ? 'hidden' : 'visible' }}
           />
         )}
       </div>

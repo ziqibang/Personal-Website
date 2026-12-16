@@ -77,7 +77,7 @@ Rules:
 - Behind body text there is only `--sheet`, or `--accent` on the profile card.
 - The animated background is not limited this way. In light it is `--accent` and white, so it is mostly blue. In dark it is `--paper` and `--accent`, so it is mostly black.
 - Text and controls sit on a solid colour, never directly on the background.
-- No gradients, transparency effects or extra colours.
+- No gradients, transparency effects or extra colours. The one exception is the star, as the cursor and the favicon: it has a white-to-blue gradient and stays blue in dark mode (see section 7).
 
 All text pairs above have been checked on `--paper` and `--surface` and are at least 5.5:1. Secondary text (`--muted`) is at least 10:1.
 
@@ -199,7 +199,10 @@ The first visit follows the system setting. After that the visitor's choice is r
 
 - Tabs, highlights and opening files take 120 to 220ms with an ease-out curve.
 - The background is the one looping decoration. Everything else moves only in response to the visitor. No fade-in on scroll or parallax.
-- The cursor is a four-point star, with an ink trail when it moves and a ripple of stars and halftone dots on each click. This is the only custom cursor. It uses only `--ink`, `--signal` and a thin black or white outline, and it fades by shrinking, not by going transparent. The trail is gone within 400ms and the ripple within 600ms.
+- The cursor is a 48px four-point star, the same in both themes: a white-to-blue gradient (white in the centre, `#0B2BF0` at the points), a blue inner outline and a white outer outline. Near the edge of the window it switches to a 32px copy. This is the only custom cursor.
+- Over links and buttons, the star keeps its size and outlines, but its fill is solid `--signal`, so that colour follows the theme.
+- An ink trail follows the star when it moves, and each click makes a ripple of stars and halftone dots. Both are solid `#0B2BF0` with a thin white edge, in both themes. They fade by shrinking, not by going transparent. The trail is gone within 400ms and the ripple within 600ms.
+- The favicon (`public/favicon.svg`) is the same star. Its colours, and the ones in `cursor.css`, are written out by hand, so change them there too if the light theme's `--accent` or either theme's `--signal` changes.
 - The cursor never gets in the way: it is a real CSS cursor, its canvas ignores clicks, and it draws nothing while the mouse is still. Text fields keep the text cursor. Demos, sketches and videos keep their own. Touchscreens don't get it.
 - With `prefers-reduced-motion`, changes happen instantly, the background is one still frame, and the star cursor has no trail or ripple.
 
