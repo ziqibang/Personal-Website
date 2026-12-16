@@ -1,7 +1,34 @@
-/* The sketches: each canvas at full column width with nothing around it,
-   then its title, description and credit. */
+/* The sketches: each canvas with nothing around it, then its title, description and credit.
+   The first is full width and the rest are in pairs, or one column on small screens.
+   The film comes after them. */
 
 .sketch-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; margin-top: 24px; }
+.sketch-list + .film { margin-top: 48px; }
+
+@media (min-width: 720.02px) {
+  .sketch-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+
+  /* Canvas, title, description and credit each take a row of the list, shared by both
+     sketches in a pair, so they line up however long the text is */
+  .sketch { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+  .sketch:first-child { grid-column: 1 / -1; }
+  .sketch + .sketch { margin-top: 48px; }
+  .sketch-screen { width: 100%; align-self: stretch; }   /* exactly as tall as the one beside it */
+
+  /* Feedback Loop is taller than the square sketch beside it. At this width, they are the same height. */
+  .sketch-screen[data-sketch="3051810"] { width: calc(100% * 816 / 1056); margin-inline: auto; }
+
+  /* Smaller text and buttons for the half-width sketches, and slightly tighter spacing */
+  .sketch + .sketch .sketch-screen { margin-bottom: 14px; }
+  .sketch + .sketch .sketch-head { margin-bottom: 3px; }
+  .sketch + .sketch h3 { font-size: 1.0625rem; }
+  .sketch + .sketch > p { font-size: 0.9375rem; line-height: 1.5rem; }
+  .sketch + .sketch .sketch-credit { margin-top: 7px; font-size: 0.8125rem; line-height: 1.3125rem; }
+  .sketch + .sketch .sketch-start { gap: 10px; }
+  .sketch + .sketch .sketch-start p { font-size: 0.8125rem; }
+  .sketch + .sketch :is(.button, .sketch-paused) { min-height: 32px; padding: 0 10px; font-size: 0.75rem; }
+  .sketch + .sketch .sketch-head .button { margin: -5px 0; }
+}
 
 .sketch-screen { position: relative; overflow: clip; margin-bottom: 16px; }
 .sketch-screen iframe {
@@ -38,8 +65,8 @@
   min-height: 36px;
   padding: 0 12px;
   border: 0;
-  background: var(--ink);
-  color: var(--sheet);
+  background: var(--accent);
+  color: var(--on-accent);
   font: 500 var(--text-label)/1.3 var(--mono);
   cursor: pointer;
 }
@@ -53,10 +80,12 @@
 .sketch-head .button { margin: -6px 0; }   /* so the text below doesn't move when Stop appears */
 .sketch h3 { margin: 0; font: 700 1.25rem/1.35 var(--mono); }
 .sketch .sketch-credit { margin-top: 8px; color: var(--muted); font-size: var(--text-small); }
+.sketch-credit a:last-child { white-space: nowrap; }   /* the license */
 .sketch-credit a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
 @media (max-width: 720px) {
   .sketch-list { gap: 40px; }
+  .sketch-list + .film { margin-top: 40px; }
   .sketch-paused { min-height: 44px; }
   .sketch-head .button { margin: -10px 0; }
 }
