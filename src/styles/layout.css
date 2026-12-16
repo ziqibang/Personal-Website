@@ -15,7 +15,6 @@
 
 :root[data-theme='dark'] { --outline: 2px; }   /* black on black needs a firmer edge */
 
-.container { max-width: none; padding: 0; }
 .layout, .name-block, .site-nav-inner { width: var(--page); margin-inline: auto; }
 .layout {
   display: grid;
@@ -71,49 +70,6 @@
   background: var(--accent);
 }
 
-/* ---------- Sheets: calm and solid ---------- */
-.sheet {
-  position: relative;
-  scroll-margin-top: calc(var(--nav-height) + 24px);
-  font-size: var(--text-body);
-  line-height: 1.6;
-}
-.sheet-shape {
-  position: absolute;
-  inset: 0;
-  overflow: visible;
-  fill: var(--sheet);
-  stroke: var(--rule);
-  stroke-width: var(--outline);
-  pointer-events: none;
-}
-.sheet-title {
-  position: relative;
-  width: fit-content;
-  margin: 0;
-  padding: 10px 24px 12px;
-  background: var(--ink);
-  color: var(--sheet);
-  font: 800 var(--title-size)/1 var(--mono);
-}
-.sheet-body { position: relative; padding: 32px var(--sheet-padding) var(--sheet-padding); }
-.sheet-body > p { max-width: var(--measure); }
-.sheet-body > :last-child, .sheet-body p:last-child { margin-bottom: 0; }
-
-.about-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; margin-top: 28px; }
-.about-lists h3 { margin: 0 0 6px; font: 700 1.0625rem/1.6 var(--sans); }
-.about-lists ul { margin: 0; padding-left: 1.2rem; }
-
-/* Sections that haven't been redesigned yet: the same plain sheet */
-.section {
-  scroll-margin-top: calc(var(--nav-height) + 24px);
-  padding: 36px;   /* keeps the OurHouse preview about 726px wide */
-  border: var(--outline) solid var(--rule);
-  background: var(--sheet);
-}
-.section > :last-child { margin-bottom: 0; }
-.footer { border-top-color: var(--rule); background: var(--sheet); }
-
 /* ---------- One column ---------- */
 @media (max-width: 1000px) {
   .layout { grid-template-columns: minmax(0, 1fr); }
@@ -140,9 +96,18 @@
   }
   .name, .name::after { line-height: 0.9; }
   .name::before { bottom: 0.335em; left: calc(var(--pad) + 2.91em); }
+}
 
-  .sheet-title { padding: 8px 20px 10px 32px; }
-  .sheet-body { padding-top: 24px; }
-  .about-lists { grid-template-columns: 1fr; }
-  .section { padding: 32px; }
+/* ---------- Short laptop screens ---------- */
+/* A smaller name, so my email and links are still on the first screen */
+@media (min-width: 1001px) and (max-height: 760px) {
+  .name { --name-size: 144px; }
+}
+@media (min-width: 1001px) and (max-height: 680px) {
+  .name-block { margin-top: 16px; }
+  .layout { padding-top: 24px; }
+  .name { --name-size: 88px; }
+  .profile-card { padding-top: 12px; }
+  .profile-role { margin: 8px 0; }
+  .portrait { width: 80px; height: 80px; }
 }

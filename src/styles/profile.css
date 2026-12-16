@@ -22,9 +22,9 @@
 .profile .file-tab a { padding: 12px 0; }
 
 .profile-card { padding: 20px 24px 8px; background: var(--accent); }
-.profile-role { margin: 16px 0; }
+.profile-role { margin: 12px 0; }
 
-.portrait { position: relative; width: 120px; height: 120px; outline: 1px solid var(--on-accent); }
+.portrait { position: relative; width: 100px; height: 100px; outline: 1px solid var(--on-accent); }
 .portrait canvas { display: block; width: 100%; height: 100%; }
 .portrait i { position: absolute; width: 8px; height: 8px; margin: -4px; background: var(--on-accent); }
 .portrait i:nth-of-type(1) { top: 0; left: 0; }
@@ -37,12 +37,13 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: 38px;
   border-top: 1px solid;
   overflow-wrap: anywhere;
 }
 .profile-label { flex: 0 0 9ch; font: 500 var(--text-label)/1.3 var(--mono); }
-.profile-details a { padding: 10px 0; }
+.profile-details a { padding: 7px 0; }
+.profile-details .profile-links { justify-content: space-between; }
 
 /* Too short to show the whole card at once, so let it scroll with the page */
 @media (max-height: 560px) {
@@ -55,6 +56,9 @@
   .profile-card { display: grid; grid-template-columns: auto 1fr; gap: 20px 24px; align-items: center; }
   .profile-role { margin: 0; }
   .profile-details { grid-column: 1 / -1; }
+  .profile-details li { min-height: 44px; }
+  .profile-details a { padding: 10px 0; }
+  .profile-details .profile-links { justify-content: flex-start; gap: 32px; }
 }
 @media (max-width: 720px) {
   .profile-card { gap: 20px 16px; padding: 20px 20px 8px; }

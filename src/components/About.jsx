@@ -1,9 +1,9 @@
 import { profile } from '../data/content.js'
-import Sheet from './Sheet.jsx'
 
 export default function About() {
   return (
-    <Sheet id="about" title="About" corner="top">
+    <section id="about" className="section">
+      <h2 className="section-title">About</h2>
       <p>{profile.tagline}</p>
       {profile.about.map((paragraph, i) => (
         <p key={i}>{paragraph}</p>
@@ -23,6 +23,6 @@ export default function About() {
           <p>{profile.skills.join(', ')}</p>
         </div>
       </div>
-    </Sheet>
+    </section>
   )
 }

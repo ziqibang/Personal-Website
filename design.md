@@ -26,7 +26,7 @@ Each reference has one job. Do not blend all four everywhere.
 | Reference | Take from it | Where it goes |
 |---|---|---|
 | Blue and lime developer portfolio | Thin black rules, mono headings, numbered sections, flat blocks of colour | The base system, across the whole site |
-| File drawer with tabs | Trapezoid tabs, black divider tabs with a label and a count | Research year dividers, Projects |
+| File drawer with tabs | Trapezoid tabs, black divider tabs with a label and a count | Research year dividers, the profile card |
 | Scattered yellow pixel folders | Draggable desktop folders, with one black folder that matters | The footer only |
 | Orange, black and yellow word grid | Words as marked blocks, set in loose columns | Dark theme colours, text highlights |
 
@@ -118,7 +118,7 @@ Two families, self-hosted:
 **Sheets**
 
 - Each section is a solid `--sheet` rectangle with straight sides and a thin `--rule` outline: 1px in light, 2px in dark, where black sits on black.
-- One corner of each sheet breaks into a few 20px squares, at the top right or bottom right. They stay inside the padding, away from text. No other jagged edges.
+- The top right corner of each sheet breaks into a few 20px squares, away from text. Always the same corner, so two never meet in a gap. No other jagged edges.
 - At least 32px of padding on every side of the text (40px on desktop).
 - Titles are horizontal, in one colour on one solid block, attached to the top left corner of the sheet. No vertical, cropped or inverted titles. Only my name inverts.
 - The test: in a blurred screenshot, every sheet's outline and title block should still be obvious.
@@ -153,7 +153,7 @@ The one loud moment. A large `--accent` block across the top with my name on one
 ### Profile
 A solid `--accent` card with `--on-accent` text and the same 8px `--paper` border. Its folder tab holds the school link.
 
-- It stays visible while scrolling on desktop, so my email is always on screen. It must fit in a 1280 by 720 window without scrolling.
+- It stays visible while scrolling on desktop, so my email is always on screen. It must fit in a 1280 by 600 window without scrolling, so the name gets smaller on short screens.
 - The framed square shows a live, enlarged crop of the pattern. It is the only window onto the pattern. Setting `photo` in `content.js` replaces it with that photo as a two-colour halftone.
 - Contact details are plain, labelled links.
 
@@ -173,27 +173,25 @@ This is the most important section and the most restrained.
 Plain ruled rows with the year in mono on one side. No tabs or special effects. These sections give the eye a rest.
 
 ### Projects
-The file drawer. Each project is a sheet with a file tab, and the tabs are staggered left, centre and right so they all stay visible.
+Plain stacked projects, separated by a rule. Each has a title, description, tags and, where there is one, a live preview in a thin square frame at full column width.
 
-- Click a tab to open that file. Its tab turns `--signal` and the others stay as closed tabs.
-- OurHouse is open by default.
-- Opening a file shows the description, tags, links and preview.
-- Keep the OurHouse preview at its current width, with "Reset demo" and "Open full demo".
-- Opening and closing files must not reload the demo or lose what the visitor did in it.
-- With only two or three projects, use two or three tabs. Never add empty files to fill the drawer.
+- Two or more projects with large previews stack cleanly.
+- The styling is CSS only, because another session is changing the markup.
+- Skip the file tabs for now.
 
 ### Sketches
 **Do not edit the sketch files in this session.** Another session is working on them. They will pick up the new colours and fonts through shared variables. After the two branches are merged, style them like this: canvas first at full column width, a mono title and one line of description below, then the credit in small text. No window frame, title bar or border around the canvas.
 
 ### Footer: the desktop
-The one fully playful place on the site. A short area with a few pixel-style folders that visitors can drag around.
+A short, calm area on a solid `--sheet` background, with one draggable pixel folder for each real link: GitHub, OpenProcessing and email.
 
-- One folder for each real destination, such as GitHub, email, OpenProcessing and the main sections. No fake or numbered folders.
-- The single black folder is the most useful link: my CV if it is in the repo, otherwise email.
-- Draw the folders as original pixel-grid SVGs in `--signal` with a 1px outline.
-- They start in a loose, slightly overlapping arrangement with every label readable.
-- A click opens the link and a drag moves the folder. Dragging must never trigger the link.
+- Email is the one that stands out: black in light, cream in dark. The others are `--signal`.
+- They start loosely arranged and not overlapping, with every label readable.
+- A click opens the link and a drag only moves the folder. It can't leave the footer.
 - They are real links that work with a keyboard. Dragging is optional.
+
+### Theme
+The first visit follows the system setting. After that the visitor's choice is remembered. A small script in `index.html` sets it before anything is drawn, so the wrong theme never flashes.
 
 ## 7. Motion
 
@@ -207,7 +205,6 @@ The one fully playful place on the site. A short area with a few pixel-style fol
 - Sheets keep an 8px margin so their outlines show at the sides, with 20px gaps and 32px of padding.
 - Section titles are 32px.
 - Navigation scrolls sideways or collapses, with touch targets at least 44px tall.
-- Project tabs stack with a small left/right stagger. Labels are never cut off.
 - Footer folders sit in a simple grid with no dragging, so they don't interfere with scrolling.
 - Nothing scrolls sideways at 360px wide, apart from the navigation.
 
@@ -215,7 +212,7 @@ The one fully playful place on the site. A short area with a few pixel-style fol
 
 - Text contrast is at least 4.5:1, and control outlines that carry meaning are at least 3:1.
 - Every interactive element has a visible focus outline: 2px `--accent`, offset by 2px.
-- Project tabs and expanding papers are real buttons with `aria-expanded`.
+- Expanding papers are real buttons with `aria-expanded`.
 - Colour is never the only sign that something is open or selected.
 - Headings stay in order, and the page reads correctly with CSS turned off.
 

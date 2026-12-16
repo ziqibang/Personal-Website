@@ -45,7 +45,7 @@ export default function Navbar({ background }) {
 
   return (
     <header className="site-nav">
-      <div className="container site-nav-inner">
+      <div className="site-nav-inner">
         <div className="site-nav-scroll" ref={scrollRef}>
           <a href="#top" className="site-nav-name">{profile.name}</a>
           <nav aria-label="Sections">

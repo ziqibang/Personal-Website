@@ -15,7 +15,10 @@ export const profile = {
   // Leave it empty ('') to show your initials instead.
   photo: '',
   interests: ['Human-AI interaction', 'AI governance', 'Creative work and creators\' rights', 'Privacy'],
-  links:[],
+  links: [
+    { label: 'GitHub', url: 'https://github.com/ziqibang' },
+    { label: 'OpenProcessing', url: 'https://openprocessing.org/@abbyx' },
+  ],
   skills: ['JavaScript', 'React', 'HTML', 'CSS', 'Git'],
   email: 'abbyx@andrew.cmu.edu',
 }

@@ -36,7 +36,7 @@ export default function App() {
       {/* With reduced motion the background is always still, so there is nothing to pause */}
       <Navbar background={reducedMotion ? null : { paused, onToggle: togglePaused }} />
       <NameBlock />
-      <div className="container layout">
+      <div className="layout">
         <Sidebar />
         <main>
           <About />

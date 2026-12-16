@@ -25,11 +25,11 @@ export default function Sidebar() {
             <span className="profile-label">Email</span>
             <a href={`mailto:${profile.email}`}>{profile.email}</a>
           </li>
-          {profile.links.map((link) => (
-            <li key={link.label}>
-              <a href={link.url} target="_blank" rel="noreferrer">{link.label}</a>
-            </li>
-          ))}
+          <li className="profile-links">
+            {profile.links.map((link) => (
+              <a key={link.label} href={link.url} target="_blank" rel="noreferrer">{link.label}</a>
+            ))}
+          </li>
         </ul>
       </div>
     </aside>
