@@ -7,19 +7,26 @@ export const profile = {
   school: 'Carnegie Mellon University',
   school_url: 'https://www.cmu.edu',
   location: 'Pittsburgh, PA',
-  tagline: "I'm an undergraduate at Carnegie Mellon University studying Computer Science and Arts, with an additional major in Human-Computer Interaction and a minor in Philosophy.",
+  tagline: "I'm an undergraduate at Carnegie Mellon University studying Computer Science and Arts, with an additional major in Human-Computer Interaction.",
   about: [
-    'My research is in human-AI interaction and AI governance: how people evaluate, contest, and govern AI systems, especially where AI meets creative work, creators\' rights, and privacy.',
+    'Currently, my research interest lies in how people and AI systems make judgments together, and I design tools that make technology feel more thoughtful, fair and human.',
   ],
   // A square photo in public/images. It shows as a halftone, and plain on hover and on touchscreens.
   // Leave it empty ('') to show the live pattern instead.
   photo: '/images/abby-xiong.jpg',
-  interests: ['Human-AI interaction', 'AI governance', 'Creative work and creators\' rights', 'Privacy'],
+  interests: [
+    'Human-AI Collaboration',
+    'Social Computing',
+    'Responsible AI & AI Policy',
+    'AI Evaluation',
+    'Creative Computing',
+    'Data Management',
+  ],
   links: [
     { label: 'GitHub', url: 'https://github.com/ziqibang' },
     { label: 'OpenProcessing', url: 'https://openprocessing.org/@abbyx' },
   ],
-  skills: ['JavaScript', 'React', 'HTML', 'CSS', 'Git'],
+  skills: ['Python', 'C', 'JavaScript', 'SQL', 'HTML/CSS', 'Java', 'React', 'Django', 'REST APIs', 'AWS', 'Git'],
   email: 'abbyx@andrew.cmu.edu',
 }
 
