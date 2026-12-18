@@ -12,7 +12,7 @@ import Honors from './components/Honors.jsx'
 import Footer from './components/Footer.jsx'
 import StarCursor from './components/StarCursor.jsx'
 import useMediaQuery from './background/useMediaQuery.js'
-import { onPageMove, visiblePart } from './visibility.js'
+import useRunning from './useRunning.js'
 
 // Remembers the visitor's choice. Storage can be blocked, and then it just isn't remembered.
 const PAUSED_KEY = 'background-paused'
@@ -21,6 +21,13 @@ function readPaused() {
 }
 function savePaused(paused) {
   try { localStorage.setItem(PAUSED_KEY, paused) } catch { /* not remembered */ }
+}
+
+// On a device too slow for the background, it stays 'frozen' for the rest of the visit (until the
+// tab closes), or is 'kept' running if the visitor turned it back on
+const SLOW_KEY = 'background-slow'
+function readSlow() {
+  try { return sessionStorage.getItem(SLOW_KEY) } catch { return null }
 }
 
 export default function App() {
@@ -45,24 +52,33 @@ export default function App() {
   const [paused, setPaused] = useState(readPaused)
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
 
-  function togglePaused() {
-    setPaused(!paused)
-    savePaused(!paused)
+  const [slow, setSlow] = useState(readSlow)
+  function rememberSlow(value) {
+    setSlow(value)
+    try { sessionStorage.setItem(SLOW_KEY, value) } catch { /* lasts until the page is closed */ }
   }
 
-  // It also rests while a sketch or project demo is mostly on screen, then carries on
-  const [demoOnScreen, setDemoOnScreen] = useState(false)
-  useEffect(() => onPageMove(() => {
-    const demos = [...document.querySelectorAll('.sketch-screen, .preview-screen')]
-    setDemoOnScreen(demos.some((demo) => visiblePart(demo) > 0.5))
-  }), [])
-  const resting = demoOnScreen || cameraSketch !== null
+  const stopped = paused || slow === 'frozen'
+  function toggleBackground() {
+    setPaused(!stopped)
+    savePaused(!stopped)
+    if (slow === 'frozen') rememberSlow('kept')
+  }
+
+  // One heavy thing at a time: a camera sketch, else the film, else one demo or sketch, else the
+  // background, which rests while any part of a demo, sketch or the film is on screen
+  const { chosen, anyOnScreen, use } = useRunning()
+  const running = cameraSketch !== null ? String(cameraSketch) : filmPlaying ? null : chosen
+  const resting = anyOnScreen || cameraSketch !== null || filmPlaying
 
   return (
     <>
-      <Background playing={!paused && !reducedMotion && !resting && !filmPlaying} />
+      <Background
+        playing={!stopped && !reducedMotion && !resting}
+        onTooSlow={slow === null ? () => rememberSlow('frozen') : undefined}
+      />
       {/* With reduced motion the background is always still, so there is nothing to pause */}
-      <Navbar background={reducedMotion ? null : { paused, onToggle: togglePaused }} />
+      <Navbar background={reducedMotion ? null : { paused: stopped, onToggle: toggleBackground }} />
       <NameBlock />
       <div className="layout">
         <Sidebar />
@@ -70,8 +86,8 @@ export default function App() {
           <About />
           <Research />
           <Teaching />
-          <Projects paused={cameraSketch !== null || filmPlaying} />
-          <Sketches filmPlaying={filmPlaying} cameraSketch={cameraSketch} setCameraSketch={setCameraSketch} />
+          <Projects running={running} hidden={cameraSketch !== null || filmPlaying} onUse={use} />
+          <Sketches running={running} onUse={use} cameraSketch={cameraSketch} setCameraSketch={setCameraSketch} />
           <Honors />
         </main>
       </div>

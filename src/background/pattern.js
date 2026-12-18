@@ -6,6 +6,9 @@
 // How long one full loop takes. This is the only speed setting.
 export const LOOP_SECONDS = 30
 
+// How often it is drawn. The speed comes from elapsed time, so this doesn't change the loop.
+const FRAME_RATE = 30
+
 // Reads the two colours set in styles/background.css
 function readColors(p) {
   const styles = getComputedStyle(document.documentElement)
@@ -141,7 +144,7 @@ export function startPattern(p5, container, loopSeconds = LOOP_SECONDS) {
       p.angleMode(p.DEGREES)
       p.rectMode(p.CENTER)
       p.noStroke()
-      p.frameRate(60)
+      p.frameRate(FRAME_RATE)
       colors = readColors(p)
       if (!playing) p.noLoop()
     }
