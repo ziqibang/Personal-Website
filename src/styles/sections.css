@@ -126,6 +126,11 @@
 /* Honors: a long list of semesters wraps on the right instead of squeezing the title */
 #honors .entry-dates { max-width: 22ch; text-align: right; white-space: normal; }
 
+/* Teaching only: nothing on the right, and a list of courses above the description */
+#teaching .entry { display: block; }
+.courses { max-width: var(--measure); margin: 0 0 var(--space-3); padding-left: 1.2rem; list-style: disc; }
+.course-semester { color: var(--muted); }
+
 /* Research only: one flat colour wipes in behind the title, like a highlighter */
 #research .entry-title > * {
   background: linear-gradient(var(--signal), var(--signal)) no-repeat 0 0 / 0% 100%;

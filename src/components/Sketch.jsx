@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import Highlighted from './Highlighted.jsx'
 
 const LICENSE = 'https://creativecommons.org/licenses/by-nc-sa/3.0/'
 
@@ -100,7 +101,7 @@ export default function Sketch({ id, title, description, width, height, camera, 
           </button>
         )}
       </div>
-      <p>{description}</p>
+      <p><Highlighted text={description} /></p>
       {credit && (
         <p className="sketch-credit">
           Based on {credit.url ? <a href={credit.url} target="_blank" rel="noreferrer">{credit.title}</a> : credit.title}

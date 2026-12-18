@@ -70,6 +70,25 @@ function addControls(w) {
   }
 }
 
+// Stops (frozen) or restarts one page that is already open and drawn, for a preview that opens each
+// page in its own iframe (OurHousePreview). While frozen, onUse is called when the visitor moves the
+// mouse over it, taps it or types in it. Returns a function that undoes it, leaving the page running.
+export function holdPage(w, frozen, onUse) {
+  try {
+    w[CONTROLS] ??= addControls(w)
+  } catch {
+    return () => {}   // the page has gone already
+  }
+  w[CONTROLS].setFrozen(frozen)
+  const names = ['pointermove', 'pointerdown', 'keydown']
+  const options = { capture: true, passive: true }
+  if (frozen) for (const name of names) w.addEventListener(name, onUse, options)
+  return () => {
+    for (const name of names) w.removeEventListener(name, onUse, options)
+    w[CONTROLS].setFrozen(false)
+  }
+}
+
 // Opens `src` in the iframe and keeps control of every page it goes to.
 // onUse: called when the visitor moves the mouse over it, taps it or types in it while it is stopped.
 function controlFrame(frame, src, onUse) {

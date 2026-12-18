@@ -1,4 +1,5 @@
 import CmuFencePreview from './CmuFencePreview.jsx'
+import Highlighted from './Highlighted.jsx'
 import OurHousePreview from './OurHousePreview.jsx'
 
 export default function ProjectCard({ title, description, tags, url, demo, running, hidden, onUse }) {
@@ -8,7 +9,7 @@ export default function ProjectCard({ title, description, tags, url, demo, runni
         {/* Only a link if the project has a url */}
         {url ? <a href={url} target="_blank" rel="noreferrer">{title}</a> : title}
       </h3>
-      <p>{description}</p>
+      <p><Highlighted text={description} /></p>
       <ul className="tags">
         {tags.map((tag) => (
           <li key={tag}>{tag}</li>

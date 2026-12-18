@@ -1,5 +1,6 @@
 // My short film, shown by components/Film.jsx.
 // Anything left as '' or [] just isn't shown.
+// In the description, **double asterisks** highlight a phrase.
 export const film = {
   youtubeId: 'BJOxXtM4mCk',
   duration: '4:01',

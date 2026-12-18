@@ -73,6 +73,7 @@ Rules:
 - `--sheet` is the colour of every section sheet, the same as `--surface`.
 - Section titles are `--sheet` text on an `--ink` block.
 - `--signal` means "open", "selected" or "marked". It is always a background with `--on-signal` text. Never use it as text on light paper, where it is unreadable (1.1:1).
+- Key phrases in the About text and in project, sketch and film descriptions are marked with `--signal`. Use one or two highlights per piece, a few words each, for what makes it special or how to use it. They are flat and still, with no bold, animation or hover effect, so they aren't mistaken for links.
 - In dark mode, never put yellow text on orange (2.7:1). Use black text on orange.
 - Behind body text there is only `--sheet`, or `--accent` on the profile card.
 - The animated background is not limited this way. In light it is `--accent` and white, so it is mostly blue. In dark it is `--paper` and `--accent`, so it is mostly black.
@@ -163,16 +164,16 @@ A solid `--accent` card with `--on-accent` text and the same 8px `--paper` borde
 - Contact details are plain, labelled links.
 
 ### About
-My real bio in readable body text, then Interests and Skills side by side. No word field, windows or connecting lines.
+My real bio in readable body text, then two columns: Interests on the left, Languages and then Tools on the right, each under a small black file tab. On phones they stack in that order. Interests are a list with small square `--accent` bullets. No word field, windows or connecting lines.
 
 ### Research
 This is the most important section and the most restrained.
 
-- Group by year, newest first. Each year starts with a black divider tab: the year on the left and the count in words on the right, such as `2026` and `4 positions`. The count comes from the data.
+- One list, newest first, with no year dividers.
 - Each paper is a Scholar-style row: linked title, then authors with my name in bold, then venue, with the year aligned right.
 - On hover or keyboard focus, the title gets a `--signal` highlight that wipes in from the left in about 150ms.
 - If a paper has an abstract or links in the data, the row can expand in place to show them.
-- If there are only a few papers, keep the dividers but don't pad the section out.
+- If there are only a few papers, don't pad the section out.
 
 ### Teaching and Honors
 Plain ruled rows with the year in mono on one side. No tabs or special effects. These sections give the eye a rest.

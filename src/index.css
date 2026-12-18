@@ -77,3 +77,6 @@ p { margin: 0 0 1rem; }
   border: 0;
   transform-origin: top left;
 }
+/* Hidden while the film or a camera sketch runs (offscreen, demoFrame.js stops it instead)
+   (scripts/ourhouse-demo/server.js stops a hidden page drawing; it keeps its size, so nothing starts over) */
+.preview-screen[data-paused] iframe { visibility: hidden; }
