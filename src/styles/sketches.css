@@ -16,7 +16,7 @@
   .sketch-screen { width: 100%; align-self: stretch; }   /* exactly as tall as the one beside it */
 
   /* Feedback Loop is taller than the square sketch beside it. At this width, they are the same height. */
-  .sketch-screen[data-sketch="3051810"] { width: calc(100% * 816 / 1056); margin-inline: auto; }
+  .sketch-screen[data-runs="3051810"] { width: calc(100% * 816 / 1056); margin-inline: auto; }
 
   /* Smaller text and buttons for the half-width sketches, and slightly tighter spacing */
   .sketch + .sketch .sketch-screen { margin-bottom: 14px; }
