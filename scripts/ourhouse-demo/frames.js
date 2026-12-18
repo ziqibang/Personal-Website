@@ -55,8 +55,19 @@ export function stackFrames(box, { attributes = {}, layout = () => {}, show = ()
       let win
       try {
         win = frame.contentWindow
+        // Just after the site is updated, the browser may still have the app's previous server.js
+        // (GitHub Pages lets it keep files for 10 minutes). That one never says it's drawn, so the page
+        // would never show. Fetch the app's files again, past the cache, and reload it, once.
+        if (typeof win.OurHouseDemo?.nowShowing !== 'function') {
+          if (frame.dataset.refreshed) return
+          frame.dataset.refreshed = 'yes'
+          const files = [win.location.href, 'server.js', 'data.js'].map((file) => new URL(file, win.location.href))
+          await Promise.all(files.map((file) => fetch(file, { cache: 'reload' }).catch(() => {})))
+          win.location.reload()
+          return
+        }
         // A page that redirects (like Django's) is never shown: wait for the one it leads to
-        if (!win.OurHouseDemo?.shown) return
+        if (!win.OurHouseDemo.shown) return
       } catch {
         return
       }
