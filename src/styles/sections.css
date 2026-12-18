@@ -74,8 +74,8 @@
   margin-top: var(--space-6);
 }
 .about-details .file-tab { --tab-height: 34px; font-size: 0.875rem; }   /* 14px, with the tab scaled to fit */
-.about-details .file-tab-label { min-width: 0; width: 90px; }   /* the same width for all three, in whole pixels so no seam shows */
-.about-details h3 { margin: 0; color: inherit; font: inherit; }
+.about-details .file-tab-label { min-width: 0; width: 90px; }   /* the same width for all, in whole pixels so no seam shows */
+.about-details :is(h3, h4) { margin: 0; color: inherit; font: inherit; }
 .about-details .file-tab-rule + * { margin-top: var(--space-3); }
 .about-details p { margin: 0; }
 .about-tools { margin-top: var(--space-5); }
@@ -93,12 +93,12 @@
   height: 6px;
   background: var(--accent);
 }
-.about-interests span {
+.about-interests > li > span {
   background: linear-gradient(var(--signal), var(--signal)) no-repeat 0 0 / 0% 100%;
   transition: background-size var(--quick), color var(--quick);
 }
 @media (hover: hover) {
-  .about-interests li:hover span { background-size: 100% 100%; color: var(--on-signal); }
+  .about-interests li:hover > span { background-size: 100% 100%; color: var(--on-signal); }
 }
 
 /* ---------- Research, Teaching and Honors: plain rows, dates on the right ---------- */
@@ -126,10 +126,13 @@
 /* Honors: a long list of semesters wraps on the right instead of squeezing the title */
 #honors .entry-dates { max-width: 22ch; text-align: right; white-space: normal; }
 
-/* Teaching only: nothing on the right, and a list of courses above the description */
+/* Teaching: the courses under About's tab and bullets (see About above), at full width below the description */
 #teaching .entry { display: block; }
-.courses { max-width: var(--measure); margin: 0 0 var(--space-3); padding-left: 1.2rem; list-style: disc; }
-.course-semester { color: var(--muted); }
+#teaching .about-details { grid-template-columns: minmax(0, 1fr); margin-top: var(--space-5); }
+/* Number, name, then the semester on the right. A name that wraps stays in its own column. */
+.course { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; column-gap: 10px; }
+.course-number { font: var(--text-date) var(--mono); }
+.course .entry-dates { padding-top: 0; padding-left: var(--space-3); }
 
 /* Research only: one flat colour wipes in behind the title, like a highlighter */
 #research .entry-title > * {
@@ -182,5 +185,6 @@
   .about-lists, .entry { grid-template-columns: minmax(0, 1fr); }
   .about-details { grid-template-columns: minmax(0, 1fr); }
   #honors .entry-dates { max-width: none; text-align: left; }
+  .course .entry-dates { grid-column: 2; padding-left: 0; }   /* under the name */
   .button { min-height: 44px; }
 }
