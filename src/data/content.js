@@ -9,7 +9,7 @@ export const profile = {
   location: 'Pittsburgh, PA',
   tagline: "I'm an undergraduate at Carnegie Mellon University studying Computer Science and Arts, with an additional major in Human-Computer Interaction.",
   about: [
-    'Currently, my research interest lies in how people and AI systems make judgments together, and I design tools that make technology feel more thoughtful, fair and human.',
+    'Currently, my research interest lies in **how people and AI systems make judgments together**, and I design tools that make technology feel more thoughtful, fair and human.',
   ],
   // A square photo in public/images. It shows as a halftone, and plain on hover and on touchscreens.
   // Leave it empty ('') to show the live pattern instead.
@@ -26,33 +26,27 @@ export const profile = {
     { label: 'GitHub', url: 'https://github.com/ziqibang' },
     { label: 'OpenProcessing', url: 'https://openprocessing.org/@abbyx' },
   ],
-  skills: ['Python', 'C', 'JavaScript', 'SQL', 'HTML/CSS', 'Java', 'React', 'Django', 'REST APIs', 'AWS', 'Git'],
+  languages: ['Python', 'C', 'Java', 'JavaScript', 'SQL', 'HTML/CSS'],
+  tools: ['React', 'Django', 'REST APIs', 'AWS', 'Git'],
   email: 'abbyx@andrew.cmu.edu',
 }
 
 export const research = [
   {
-    role: 'Undergraduate Research Assistant (SURA Fellow)',
-    org: 'PeeX Lab, Heinz College, CMU',
-    detail: 'Advisor: Prof. Alessandro Acquisti',
-    dates: 'May 2026 – Present',
-    description: 'Contribute to the Internet Behavior Experiment, a large-scale randomized field experiment testing whether behavioral ad tracking causally changes consumer purchase behavior. Built data pipelines for 20K+ participants and a hybrid purchase-detection pipeline (rule-based and LLM-based) that reached 95.9% accuracy.',
-  },
-  {
-    role: 'Research Assistant',
+    role: 'Undergraduate Researcher',
     org: 'School of Computing and Information, University of Pittsburgh',
     dates: 'Sep 2026 – Present',
     description: 'Research on how small community nonprofits adopt, adapt, and are affected by AI tools, and what support they need to use them responsibly with limited staff, budgets, and technical capacity.',
   },
   {
-    role: 'AI & Society Fellow',
-    org: 'Block Center for Technology and Society, CMU',
-    dates: 'Oct 2026 – Present',
-    description: 'Year-long interdisciplinary fellowship on the societal impacts of AI. Examining how public debate over AI divides along technical fluency and whose livelihoods are at stake.',
+    role: 'Research Assistant',
+    org: 'Heinz College, Carnegie Mellon University',
+    dates: 'May 2026 – Present',
+    description: 'Contribute to the Internet Behavior Experiment, a large-scale randomized field experiment testing whether behavioral ad tracking causally changes consumer purchase behavior. Built data pipelines for 20K+ participants and a hybrid purchase-detection pipeline (rule-based and LLM-based) that reached 95.9% accuracy.',
   },
   {
     role: 'Research Assistant',
-    org: 'Human-Computer Interaction Institute, CMU',
+    org: 'Human-Computer Interaction Institute, Carnegie Mellon University',
     dates: 'Jan 2026 – May 2026',
     description: 'Literature reviews on LLM-as-a-judge evaluation and AI policy evaluation frameworks. Co-designed prototypes of an AI-based rubric deliberation tool that helps experts surface and reconcile disagreements when evaluating AI systems.',
   },
@@ -68,10 +62,31 @@ export const teaching = [
   },
 ]
 
+// description is optional: leave it out and only the title, organisation and year show
 export const honors = [
-  { title: 'AI & Society Fellowship, Block Center for Technology and Society, CMU', year: '2026–2027' },
-  { title: 'Summer Undergraduate Research Award (SURA), CMU', year: '2026' },
-  { title: 'Film-Making and Post-Production Fellowship, The Andy Warhol Museum', year: '2026' },
+  {
+    title: '2nd Place, CMU Student IronViz Data Visualization Challenge',
+    org: 'Carnegie Mellon University',
+    year: '2026',
+    description: 'Analyzed campus data on AI usage at CMU and turned the findings into visualizations that surface trends and patterns for university leadership.',
+  },
+  {
+    title: 'AI & Society Fellow',
+    org: 'Block Center for Technology and Society, Carnegie Mellon University',
+    year: '2026–2027',
+    description: 'Year-long interdisciplinary fellowship on the societal impacts of AI. My work looks at how public debate over AI splits along lines of technical fluency and whose livelihoods are at stake.',
+  },
+  {
+    title: 'Filmmaking & Post-Production Fellow',
+    org: 'The Warhol Academy, The Andy Warhol Museum',
+    year: '2026',
+    description: 'Worked on client productions as a production assistant and camera operator while developing independent creative projects. Clients included the Carnegie Museum, Kamin Science Center, and The Andy Warhol Museum.',
+  },
+  {
+    title: "Dean's List",
+    org: 'Carnegie Mellon University',
+    year: 'Fall 2024, Fall 2025, Spring 2026, Fall 2026',
+  },
 ]
 
 // url is optional: leave it out and the title just won't be a link

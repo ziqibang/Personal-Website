@@ -15,7 +15,7 @@ export default function Entry({ heading: Heading = 'h3', role, org, detail, date
         {org}
         {detail && <> · {detail}</>}
       </p>
-      <p className="entry-description">{description}</p>
+      {description && <p className="entry-description">{description}</p>}
     </li>
   )
 }

@@ -1,4 +1,6 @@
 import { profile } from '../data/content.js'
+import FileTab from './FileTab.jsx'
+import Highlighted from './Highlighted.jsx'
 
 export default function About() {
   return (
@@ -6,21 +8,26 @@ export default function About() {
       <h2 className="section-title">About</h2>
       <p>{profile.tagline}</p>
       {profile.about.map((paragraph, i) => (
-        <p key={i}>{paragraph}</p>
+        <p key={i}><Highlighted text={paragraph} /></p>
       ))}
 
-      <div className="about-lists">
+      {/* Two columns on desktop, one on phones, in this reading order */}
+      <div className="about-details">
         <div>
-          <h3>Interests</h3>
-          <ul>
+          <FileTab><h3>Interests</h3></FileTab>
+          <ol className="about-interests">
             {profile.interests.map((interest) => (
-              <li key={interest}>{interest}</li>
+              <li key={interest}><span>{interest}</span></li>
             ))}
-          </ul>
+          </ol>
         </div>
         <div>
-          <h3>Skills</h3>
-          <p>{profile.skills.join(', ')}</p>
+          <FileTab><h3>Languages</h3></FileTab>
+          <p>{profile.languages.join(', ')}</p>
+          <div className="about-tools">
+            <FileTab><h3>Tools</h3></FileTab>
+            <p>{profile.tools.join(', ')}</p>
+          </div>
         </div>
       </div>
     </section>

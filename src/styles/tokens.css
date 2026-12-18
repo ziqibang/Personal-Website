@@ -79,6 +79,15 @@
 }
 
 /* ---------- Shared behaviour ---------- */
+/* Key phrases in descriptions, like a flat highlighter. Each line of a long one gets its own ends. */
+mark {
+  padding: 0 3px;
+  background: var(--signal);
+  color: var(--on-signal);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;

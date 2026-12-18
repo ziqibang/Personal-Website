@@ -33,7 +33,7 @@
   justify-content: space-between;
   gap: var(--space-6);
   min-width: 7.5rem;
-  margin: 0 -0.5px;   /* hides the hairline where the parts meet */
+  margin: 0 -1px;   /* overlaps the ends, so no hairline shows where the parts meet at any display scale */
   padding: 0 var(--space-1);
   border-top: 1px solid var(--tab-line);
   background: var(--tab-fill);

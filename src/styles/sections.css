@@ -65,15 +65,43 @@
 
 /* ---------- About ---------- */
 #about > p { max-width: var(--measure); }
-.about-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; margin-top: 28px; }
-.about-lists h3 { margin: 0 0 6px; font: 700 var(--text-body)/1.6 var(--sans); }
-.about-lists ul { margin: 0; padding-left: 1.2rem; }
-.about-lists p { margin: 0; }
+/* Interests on the left, languages and tools on the right, each under a Research divider tab (FileTab) */
+.about-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-5) 40px;
+  margin-top: var(--space-6);
+}
+.about-details .file-tab { --tab-height: 34px; font-size: 0.875rem; }   /* 14px, with the tab scaled to fit */
+.about-details .file-tab-label { min-width: 0; width: 90px; }   /* the same width for all three, in whole pixels so no seam shows */
+.about-details h3 { margin: 0; color: inherit; font: inherit; }
+.about-details .file-tab-rule + * { margin-top: var(--space-3); }
+.about-details p { margin: 0; }
+.about-tools { margin-top: var(--space-5); }
+
+/* Small accent squares, centred on the first line, with the Research highlighter on hover */
+.about-interests { margin: 0; padding: 0; list-style: none; }
+.about-interests li { position: relative; padding-left: 18px; }
+.about-interests li + li { margin-top: 4px; }
+.about-interests li::before {
+  content: '';
+  position: absolute;
+  top: calc(0.8em - 3px);   /* half of the 1.6 line height, less half the square */
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+}
+.about-interests span {
+  background: linear-gradient(var(--signal), var(--signal)) no-repeat 0 0 / 0% 100%;
+  transition: background-size var(--quick), color var(--quick);
+}
+@media (hover: hover) {
+  .about-interests li:hover span { background-size: 100% 100%; color: var(--on-signal); }
+}
 
 /* ---------- Research, Teaching and Honors: plain rows, dates on the right ---------- */
-.research-year + .research-year { margin-top: var(--space-6); }
-.research-year h3 { margin: 0; color: inherit; font: inherit; }
-
 .entries { margin: 0; padding: 0; list-style: none; }
 .entry {
   display: grid;
@@ -95,17 +123,18 @@
 .entry-org, .entry-description { grid-column: 1 / -1; }
 .entry-org { margin: var(--space-1) 0 var(--space-2); color: var(--muted); font-size: 1rem; line-height: 1.5; }
 .entry-description { max-width: var(--measure); margin: 0; }
-.honors-title { max-width: var(--measure); }
+/* Honors: a long list of semesters wraps on the right instead of squeezing the title */
+#honors .entry-dates { max-width: 22ch; text-align: right; white-space: normal; }
 
 /* Research only: one flat colour wipes in behind the title, like a highlighter */
-.research-year .entry-title > * {
+#research .entry-title > * {
   background: linear-gradient(var(--signal), var(--signal)) no-repeat 0 0 / 0% 100%;
   transition: background-size var(--quick), color var(--quick);
 }
-.research-year .entry-title > a { text-decoration: none; }
-.research-year .entry-title > a:focus-visible { background-size: 100% 100%; color: var(--on-signal); }
+#research .entry-title > a { text-decoration: none; }
+#research .entry-title > a:focus-visible { background-size: 100% 100%; color: var(--on-signal); }
 @media (hover: hover) {
-  .research-year .entry:hover .entry-title > * { background-size: 100% 100%; color: var(--on-signal); }
+  #research .entry:hover .entry-title > * { background-size: 100% 100%; color: var(--on-signal); }
 }
 
 /* ---------- Projects ---------- */
@@ -146,5 +175,7 @@
 @media (max-width: 720px) {
   .section-title { margin-bottom: 24px; padding: 8px 20px 10px var(--sheet-padding); }
   .about-lists, .entry { grid-template-columns: minmax(0, 1fr); }
+  .about-details { grid-template-columns: minmax(0, 1fr); }
+  #honors .entry-dates { max-width: none; text-align: left; }
   .button { min-height: 44px; }
 }

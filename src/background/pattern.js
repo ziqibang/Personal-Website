@@ -1,7 +1,7 @@
 // The site's background: Abby's "figure_ground_reversal" sketch, in p5 instance mode.
-// The shapes, rotation and transitions are the original ones. What changed is around them:
-// progress comes from elapsed time instead of frameCount, the canvas fills its container,
-// the two colours come from the theme, and the save-a-GIF key is gone.
+// The shapes and transitions are the original ones, with each half eased and the colour swap
+// at 50% made exact. Around them: progress comes from elapsed time instead of frameCount,
+// the canvas fills its container, the two colours come from the theme, and the save-a-GIF key is gone.
 
 // How long one full loop takes. This is the only speed setting.
 export const LOOP_SECONDS = 30
@@ -22,6 +22,19 @@ function drawPattern(g, progress, colors, width, height) {
   let bgColor, squareColor, offset
   let currentRotation, xShift = 0, holeSize = 0
   let sOdd, sEven
+  let e   // this half's eased progress, 0 to 1
+
+  // Each half eases in and out, so it slows into the swap and into the loop point.
+  // Rotation, sizes, shift and hole size all use the same eased value, so they stay in step.
+  const ease = (t) => t * t * (3 - 2 * t)   // smoothstep
+
+  // At the end of the first half the blue squares are END_SIZE on the spacing grid, turned
+  // to SWAP_ANGLE. The white gaps between them are then diamonds of side spacing·√2 − END_SIZE
+  // (≈ 43.14px), centred on the half-grid. The second half starts its white squares at exactly
+  // that size and angle, so the colour swap at 50% is seamless.
+  const END_SIZE = 70
+  const SWAP_ANGLE = 135
+  const gapSize = spacing * Math.SQRT2 - END_SIZE
 
   if (progress < 0.5) {
     // --- BRANCH A: 0% to 50% ---
@@ -29,23 +42,22 @@ function drawPattern(g, progress, colors, width, height) {
     squareColor = colors.blue
     offset = 0
 
-    let tFirst = progress * 2
-    let virtualTime = progress * 5000   // sets the angle, not the speed
-    currentRotation = virtualTime / 18.5
+    e = ease(progress * 2)
+    currentRotation = g.lerp(0, SWAP_ANGLE, e)
 
-    sOdd = g.lerp(30, 70, tFirst)
-    sEven = g.lerp(110, 70, tFirst)
+    sOdd = g.lerp(30, END_SIZE, e)
+    sEven = g.lerp(110, END_SIZE, e)
   } else {
     // --- BRANCH B: 50% to 100% ---
     bgColor = colors.blue
     squareColor = colors.white
     offset = spacing / 2
 
-    let t = g.map(progress, 0.5, 1, 0, 1)
+    e = ease(g.map(progress, 0.5, 1, 0, 1))
 
-    currentRotation = g.lerp(135.1, 0, t)
-    xShift = g.lerp(0, -20, t)
-    holeSize = g.lerp(0, 30, t)
+    currentRotation = g.lerp(SWAP_ANGLE, 0, e)
+    xShift = g.lerp(0, -20, e)
+    holeSize = g.lerp(0, 30, e)
   }
 
   g.background(bgColor)
@@ -64,10 +76,9 @@ function drawPattern(g, progress, colors, width, height) {
         g.fill(squareColor)
         g.rect(0, 0, size, size, radius)
       } else {
-        let t = g.map(progress, 0.5, 1, 0, 1)
         let shouldDisappear = (rowIndex % 2 === 0 && colIndex % 2 === 0) || (rowIndex % 2 !== 0 && colIndex % 2 !== 0)
 
-        let size = shouldDisappear ? g.lerp(45, 0, t) : g.lerp(45, 50, t)
+        let size = shouldDisappear ? g.lerp(gapSize, 0, e) : g.lerp(gapSize, 50, e)
 
         g.translate(col + offset + xShift + xShift, row + offset + xShift + xShift)
         g.rotate(currentRotation)
