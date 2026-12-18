@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { film } from '../data/film.js'
+import Highlighted from './Highlighted.jsx'
 
 const PLAYER = 'https://www.youtube-nocookie.com'
 const PLAYING = 1
@@ -98,7 +99,7 @@ export default function Film({ paused }) {
         </div>
       )}
       {film.role && <p className="film-role">{film.role}</p>}
-      {film.description && <p className="film-description">{film.description}</p>}
+      {film.description && <p className="film-description"><Highlighted text={film.description} /></p>}
       {credits.length > 0 && (
         <ul className="film-credits">
           {credits.map((credit) => <li key={credit}>{credit}</li>)}

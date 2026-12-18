@@ -12,9 +12,78 @@
   // The sample household, and the account made by registering, each have their own saved state
   const STATE_KEYS = { sample: 'ourhouse-demo', own: 'ourhouse-demo-own' }
   const ACCOUNT_KEY = 'ourhouse-demo-account'
+  // Signed in or not, for this browser tab only, like a session cookie that ends with the tab
+  const SIGNED_IN_KEY = 'ourhouse-demo-signed-in'
   const BASE = new URL('.', location.href)
   // The small preview on the portfolio page names its iframe this
   const isPreview = window.name === 'ourhouse-preview'
+  // The last page shown, so a refresh comes back to it. The preview and the full demo each keep their own.
+  // (The page around the app reads this too: see OurHousePreview.jsx and index.html.)
+  const PAGE_KEY = 'ourhouse-demo-page:' + (isPreview ? 'preview' : 'full')
+
+  // The page around the app shows it in two stacked frames (see frames.js): the next page loads out of
+  // sight and replaces this one only once it is fully drawn, so moving between pages never flashes.
+  // So while this page is the one showing, it asks for the next page instead of leaving.
+  const host = (() => { try { return window.frameElement && window.frameElement.ourhouseHost } catch { return null } })()
+  const showing = () => !!host && host.isFront(window)
+  function leaveFor(url) {
+    const target = new URL(url, location.href)
+    if (showing() && route(target.href)) host.go(target.href)
+    else location.href = target.href
+  }
+  // While this page's iframe is hidden (the preview offscreen or paused, or a page kept for later by
+  // frames.js), hold back its animation frames. Browsers keep running them in a hidden
+  // iframe of the same site, so the animations and WebGL scenes would go on drawing out of sight.
+  // The page's clock also skips the time it was hidden, so an animation still under way (like the
+  // landing page's lanyard, just after a drag) carries on where it was instead of jumping.
+  let wake = () => {}
+  if (window.frameElement) {
+    const frame = window.frameElement
+    const realRequest = window.requestAnimationFrame.bind(window)
+    const realCancel = window.cancelAnimationFrame.bind(window)
+    const realNow = performance.now.bind(performance)
+    let hiddenTime = 0 // in all
+    let hiddenSince = null
+    performance.now = () => (hiddenSince ?? realNow()) - hiddenTime
+    const held = new Map() // id -> callback, ids below 0 so they never match the browser's own
+    let heldId = 0
+    let watching = 0
+    const hidden = () => { const style = getComputedStyle(frame); return style.display === 'none' || style.visibility === 'hidden' }
+    window.requestAnimationFrame = (callback) => {
+      if (!hidden()) return realRequest((time) => callback(time - hiddenTime))
+      hiddenSince ??= realNow()
+      held.set(--heldId, callback)
+      // Check every so often, cheaply, for it to show again
+      watching ||= setInterval(wake, 100)
+      return heldId
+    }
+    // Shown again: run what was held back (frames.js calls this as soon as it shows a kept page)
+    wake = () => {
+      if (hidden()) return
+      clearInterval(watching)
+      watching = 0
+      if (hiddenSince !== null) hiddenTime += realNow() - hiddenSince
+      hiddenSince = null
+      const callbacks = [...held.values()]
+      held.clear()
+      for (const callback of callbacks) realRequest((time) => callback(time - hiddenTime))
+    }
+    window.cancelAnimationFrame = (id) => (id < 0 ? held.delete(id) : realCancel(id))
+  }
+
+  // frames.js waits for the app's WebGL backgrounds to draw. They can't be read back, so note their first draw here.
+  const drawnCanvases = new WeakSet()
+  for (const Context of [window.WebGLRenderingContext, window.WebGL2RenderingContext]) {
+    if (!Context) continue
+    for (const method of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced', 'drawRangeElements']) {
+      const draw = Context.prototype[method]
+      if (!draw) continue
+      Context.prototype[method] = function (...args) {
+        drawnCanvases.add(this.canvas)
+        return draw.apply(this, args)
+      }
+    }
+  }
 
   // ---------- Dates (same rules as get_timespan in views.py) ----------
   const addDays = (date, n) => { const d = new Date(date); d.setDate(d.getDate() + n); return d }
@@ -127,7 +196,14 @@
       }
     } catch { /* nothing saved */ }
   }
+  const signedIn = () => { try { return sessionStorage.getItem(SIGNED_IN_KEY) === 'yes' } catch { return false } }
+  function setSignedIn(yes) {
+    try { yes ? sessionStorage.setItem(SIGNED_IN_KEY, 'yes') : sessionStorage.removeItem(SIGNED_IN_KEY) } catch { /* stays as it was */ }
+  }
+  // Back to the start: the landing page, signed out, with the sample data as it was
   function reset() {
+    setSignedIn(false)
+    try { sessionStorage.removeItem(PAGE_KEY) } catch { /* nothing saved */ }
     try { for (const key of Object.values(STATE_KEYS)) localStorage.removeItem(key) } catch { /* nothing saved */ }
     forgetDecor()
     useAccount('sample')
@@ -135,7 +211,7 @@
     save()
   }
 
-  // "Enter demo": always ends up on the sample household's dashboard
+  // Logging in to the sample account always ends up on the sample household's dashboard
   function enterSample() {
     useAccount('sample')
     load()
@@ -458,15 +534,15 @@
   const needsNoHouse = (page) => (query) => (myMembership() ? { redirect: PAGES.dashboard } : page(query))
 
   const pages = {
-    // The one page with a change: the button skips registering, so the login page gets its own link.
-    // The link takes up no space, so nothing else moves.
+    // The one page with a change: Get Started opens the login page, which is filled in for the
+    // sample account, instead of registering. Registering is still linked from the login page.
     'landing.html': () => render('ourhouse/landing.html', {}).replace(
       '<a href="register.html" class="landing-btn">Get Started</a>',
-      `<a href="dashboard.html?enter" class="landing-btn">Enter demo</a>
-    <div style="height: 0"><a href="login.html" style="display: inline-block; margin-top: 14px; color: #fff; font-size: 0.9rem; animation: fadeInUp 0.7s ease 1s both">See login page</a></div>`
+      '<a href="login.html" class="landing-btn">Get Started</a>'
     ),
-    'login.html': () => render('ourhouse/login.html', { form: forms.login() }),
-    'register.html': () => render('ourhouse/register.html', { form: forms.register() }),
+    // Logging out leads here, so showing either of these pages signs out, as it does in Django
+    'login.html': () => { setSignedIn(false); return render('ourhouse/login.html', { form: forms.login() }) },
+    'register.html': () => { setSignedIn(false); return render('ourhouse/register.html', { form: forms.register() }) },
     'dashboard.html': needsHouse((query) => render('ourhouse/tasks.html', {
       ...sharedContext(),
       ...boardContext(query.get('view') || 'my'),
@@ -617,6 +693,7 @@
         useAccount('own')
         load()
       } else enterSample()
+      setSignedIn(true)
       return { redirect: PAGES.dashboard }
     },
     // RegisterForm in forms.py. The passwords are only compared, and the email is only checked.
@@ -637,6 +714,7 @@
         return { html: render('ourhouse/register.html', { form: forms.register(typed, errors) }) }
       }
       newAccount(username)
+      setSignedIn(true)
       return { redirect: PAGES.dashboard } // which sends people without a household on to create or join one
     },
     'create-task': (form) => {
@@ -820,7 +898,7 @@
     for (const field of form.querySelectorAll('input[type=password]')) field.value = ''
     const result = await act(route(form.action), data)
     if (result.redirect) {
-      location.href = result.redirect
+      leaveFor(result.redirect)
       return
     }
     // Show the form again with its errors
@@ -848,15 +926,32 @@
     }
   })
 
-  // Inside the portfolio page: don't add steps to its Back button, and let it keep scrolling
-  if (isPreview) {
-    history.pushState = history.replaceState.bind(history)
+  // Links and the app's own scripts ask for the next page too
+  if (host) {
     window.addEventListener('click', (event) => {
       const link = event.target.closest('a[href]')
-      if (!link || event.defaultPrevented || link.getAttribute('href').startsWith('#')) return
+      if (!link || event.defaultPrevented || link.getAttribute('href').startsWith('#') || !showing()) return
+      if (link.target || link.hasAttribute('download') || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
       event.preventDefault()
-      location.replace(link.href)
+      leaveFor(link.href)
     })
+    // Like `location.href = ...` in not_joined.html (where the browser supports this)
+    if (window.navigation) {
+      window.navigation.addEventListener('navigate', (event) => {
+        if (!showing() || !event.cancelable || event.hashChange || event.downloadRequest || event.destination.sameDocument) return
+        if (event.navigationType !== 'push' && event.navigationType !== 'replace') return
+        if (!route(event.destination.url)) return
+        event.preventDefault()
+        host.go(event.destination.url)
+      })
+    }
+    // The page around the app keeps the history (Back goes to the page before), because steps added
+    // here would belong to a frame that is later emptied
+    history.pushState = history.replaceState.bind(history)
+  }
+
+  // Inside the portfolio page: let it keep scrolling
+  if (isPreview) {
     window.addEventListener('wheel', (event) => {
       for (let el = event.target; el instanceof Element; el = el.parentElement) {
         const scrollable = /auto|scroll/.test(getComputedStyle(el).overflowY)
@@ -867,28 +962,34 @@
     }, { passive: true })
   }
 
-  window.OurHouseDemo = { reset }
+  // For frames.js. shown: this page is drawn (not a redirect). drawn(canvas): a WebGL canvas has drawn.
+  // nowShowing(): this page has just appeared (it loaded out of sight, maybe a while ago).
+  // wake(): draw again now, rather than at the next check, as this page is about to appear.
+  window.OurHouseDemo = { reset, shown: false, drawn: (canvas) => drawnCanvases.has(canvas), nowShowing: () => { remember(); wake() }, wake: () => wake() }
 
   // ---------- Show the page ----------
   const { name, query } = route(location.href)
-  if (name === 'dashboard.html' && query.has('enter')) {
-    enterSample()
-    history.replaceState(null, '', name)
-  }
   load()
   save()
-  let html = pages[name](query)
+  // Like @login_required in views.py: every page but these needs signing in first
+  const PUBLIC = [PAGES.landing, PAGES.login, PAGES.register]
+  let html = signedIn() || PUBLIC.includes(name) ? pages[name](query) : { redirect: PAGES.login }
   // The portfolio page shouldn't download the 6 MB effects script for a page with no effects on it, like the dashboard
   if (isPreview && !html.redirect && !/id="(beams|antigravity|grainient)-root"/.test(html)) {
     html = html.replace(/<script src="static\/ourhouse\/js\/beams\.js"><\/script>/, '')
   }
+  // The page showing, so a refresh comes back to it. In the page around the app, a page loads out of
+  // sight first, so frames.js says when it is showing instead.
+  function remember() {
+    try { sessionStorage.setItem(PAGE_KEY, name + location.search) } catch { /* a refresh starts over */ }
+  }
+  if (!html.redirect && !host) remember()
   if (html.redirect) location.replace(html.redirect)
   else if (window.top === window && (name === 'login.html' || name === 'register.html')) {
     // Opened in its own tab: add the demo bar, which says not to use a real password
     location.replace('../index.html?page=' + name)
   } else {
-    // Lets the bar around the app show that note on the right pages
-    window.parent.postMessage({ ourhousePage: name }, location.origin)
+    window.OurHouseDemo.shown = true
     // Use this site's copies of the libraries the app loads from unpkg.com
     document.write(html
       .replace('https://unpkg.com/@rive-app/canvas', 'vendor/rive.js')

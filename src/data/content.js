@@ -1,4 +1,5 @@
 // Edit this file to update all the text on the site.
+// In project and sketch descriptions, **double asterisks** highlight a phrase. One or two each, a few words long.
 export const profile = {
   name: 'Abby Xiong',
   role: 'Computer Science and Arts',
@@ -51,13 +52,17 @@ export const research = [
   },
 ]
 
+// courses: newest first. A number or semester left as '' just isn't shown.
 export const teaching = [
   {
-    role: 'Teaching Assistant',
     org: 'Carnegie Mellon University',
-    detail: 'Intro to Probability Theory; Cognitive Psychology',
-    dates: 'Jan 2026 – Present',
-    description: 'Lead weekly recitations and office hours for 30+ students on problem-solving, experimental design, and statistical reasoning.',
+    role: 'Teaching Assistant',
+    courses: [
+      { number: '17-214', name: 'Agentic Software Development', semester: 'Spring 2027' },
+      { number: '36-225', name: 'Intro to Probability Theory', semester: 'Fall 2026 – Spring 2027' },
+      { number: '85-211', name: 'Cognitive Psychology', semester: 'Spring 2026' },
+    ],
+    description: 'Lead weekly recitations and office hours for 30+ students; grade assignments, quizzes, and exams with constructive feedback.',
   },
 ]
 
@@ -72,14 +77,14 @@ export const honors = [
 export const projects = [
   {
     title: 'OurHouse',
-    description: 'Full-stack web app deployed on AWS EC2 (Nginx, Gunicorn, MySQL). Led frontend design and development for a team of four.',
+    description: 'Full-stack web app deployed on AWS EC2 (Nginx, Gunicorn, MySQL). **Led frontend design** and development for a team of four.',
     tags: ['Django', 'React', 'AWS'],
     url: 'https://github.com/ziqibang/OurHouse',
     demo: 'ourhouse',
   },
   {
     title: 'CMU Fence',
-    description: "Real-time collaborative pixel canvas inspired by CMU's Fence: enter a room code and paint alongside everyone else in the room. Made at HackCMU Fall 2025 by a team of four.",
+    description: "Real-time collaborative pixel canvas inspired by CMU's Fence: enter a room code and **paint alongside everyone** else in the room. Made at HackCMU Fall 2025 by a team of four.",
     tags: ['React', 'Firebase'],
     url: 'https://github.com/cjin3/CMU_Fence',
     demo: 'cmu-fence',
@@ -97,7 +102,7 @@ export const sketches = [
   {
     id: 3044477,
     title: 'Shader Composition',
-    description: 'A kaleidoscopic pattern of flowers and stars, drawn by a fragment shader.',
+    description: 'A kaleidoscopic pattern of flowers and stars, drawn by a **fragment shader**.',
     width: 960,
     height: 540,
     credit: { title: 'Shader Template (p5.js 2.3)', author: 'Golan Levin', url: 'https://openprocessing.org/@golan/3038198' },
@@ -105,7 +110,7 @@ export const sketches = [
   {
     id: 3016769,
     title: 'Spider',
-    description: 'Your left hand becomes a puppet with fingers for legs. Open your mouth or shake your hand to change its face, and click it to give it your voice, pitched up (wear headphones).',
+    description: 'Your left **hand becomes a puppet** with fingers for legs. Open your mouth or shake your hand to change its face, and click it to **give it your voice**, pitched up (wear headphones).',
     width: 640,
     height: 480,
     camera: true,
@@ -116,7 +121,7 @@ export const sketches = [
   {
     id: 3040201,
     title: 'Custom Pixel',
-    description: 'Your webcam image, redrawn by about a thousand spiraling pixel stars and their trails.',
+    description: 'Your webcam image, redrawn by about a thousand **spiraling pixel stars** and their trails.',
     width: 640,
     height: 480,
     camera: true,
@@ -124,14 +129,14 @@ export const sketches = [
   {
     id: 3000016,
     title: 'Freestyle Rhythm Loop',
-    description: 'A 15-second loop of shooting stars over grass and rippling water.',
+    description: 'A **15-second loop** of shooting stars over grass and rippling water.',
     width: 640,
     height: 640,
   },
   {
     id: 3051810,
     title: 'Feedback Loop',
-    description: 'A drawing that reads itself before each new burst, then grows spikes into its emptiest spot. Click it, then press R for a new drawing or Space to pause.',
+    description: 'A drawing that **reads itself** before each new burst, then grows spikes into its emptiest spot. Click it, then **press R** for a new drawing or Space to pause.',
     width: 816,
     height: 1056,
     heavy: true,

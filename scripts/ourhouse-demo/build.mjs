@@ -101,6 +101,7 @@ for (const entry of readdirSync(app, { recursive: true, withFileTypes: true })) 
   writeFileSync(to, contents)
 }
 writeFileSync(join(out, 'index.html'), readFileSync(join(here, 'index.html')))
+writeFileSync(join(out, 'frames.js'), readFileSync(join(here, 'frames.js')))
 for (const file of readdirSync(live, { recursive: true })) {
   if (!existsSync(join(app, file))) {
     try {

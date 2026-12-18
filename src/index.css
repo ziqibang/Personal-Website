@@ -77,3 +77,6 @@ p { margin: 0 0 1rem; }
   border: 0;
   transform-origin: top left;
 }
+/* Its animations would slow down the rest of the page, so it stops offscreen and while a camera sketch runs
+   (scripts/ourhouse-demo/server.js stops a hidden page drawing; it keeps its size, so nothing starts over) */
+.preview-screen[data-paused] iframe { visibility: hidden; }

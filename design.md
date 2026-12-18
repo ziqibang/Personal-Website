@@ -73,6 +73,7 @@ Rules:
 - `--sheet` is the colour of every section sheet, the same as `--surface`.
 - Section titles are `--sheet` text on an `--ink` block.
 - `--signal` means "open", "selected" or "marked". It is always a background with `--on-signal` text. Never use it as text on light paper, where it is unreadable (1.1:1).
+- Key phrases in project, sketch and film descriptions are marked with `--signal`. Use one or two highlights per piece, a few words each, for what makes it special or how to use it. They are flat and still, with no bold, animation or hover effect, so they aren't mistaken for links.
 - In dark mode, never put yellow text on orange (2.7:1). Use black text on orange.
 - Behind body text there is only `--sheet`, or `--accent` on the profile card.
 - The animated background is not limited this way. In light it is `--accent` and white, so it is mostly blue. In dark it is `--paper` and `--accent`, so it is mostly black.

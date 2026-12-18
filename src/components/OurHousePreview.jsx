@@ -1,10 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
+import { stackFrames } from '../../scripts/ourhouse-demo/frames.js'
 
 // The OurHouse demo lives in public/ourhouse (see scripts/ourhouse-demo to rebuild it).
-// This shows its dashboard at full desktop size, scaled down to fit the column.
+// This shows the app at full desktop size, scaled down to fit the column. It starts on the landing page.
 const DEMO = `${import.meta.env.BASE_URL}ourhouse/`
-const APP = `${DEMO}app/dashboard.html?enter`
+const LANDING = `${DEMO}app/landing.html`
 const APP_WIDTH = 1280
+// The login and register pages are one small form, so they are laid out narrower and scaled up less,
+// which keeps their text readable. The frame keeps the same shape (16:10).
+const FORM_WIDTH = 960
+const FORM_PAGES = ['login.html', 'register.html']
+
+// Pictures of the pages, shown behind the live app: before its first page is drawn (after a refresh, a
+// picture of the page that was showing), and while it is paused. Other pages are much like the dashboard.
+// They were taken from the demo at the size it is laid out here.
+const PICTURES = { 'landing.html': 'preview-landing.webp', 'login.html': 'preview-login.webp', 'register.html': 'preview-register.webp' }
+const pictureOf = (page) => `${DEMO}${PICTURES[page] || 'preview.webp'}`
 
 // On phones the scaled-down app is too small to use, so show a picture of it instead
 const SMALL_SCREEN = '(max-width: 800px), (max-height: 500px)'
@@ -23,16 +35,45 @@ function useMediaQuery(query) {
 export default function OurHousePreview({ paused }) {
   const isSmall = useMediaQuery(SMALL_SCREEN)
   const screenRef = useRef(null)
-  const frameRef = useRef(null)
-  const [scale, setScale] = useState(0.5)
-  const [page, setPage] = useState('')
-  const [nearScreen, setNearScreen] = useState(true)
+  const framesRef = useRef(null)
+  // The page showing, or before the first is drawn, the one that will be:
+  // after a refresh, the page that was showing (the app keeps it, see scripts/ourhouse-demo/server.js)
+  const [page, setPage] = useState(() => {
+    try { return sessionStorage.getItem('ourhouse-demo-page:preview')?.split('?')[0] || 'landing.html' } catch { return 'landing.html' }
+  })
+  const [nearScreen, setNearScreen] = useState(false)
+  // Load it only once it first comes near the screen. (A hidden iframe ignores loading="lazy".)
+  const [seen, setSeen] = useState(false)
+  useEffect(() => { if (nearScreen) setSeen(true) }, [nearScreen])
 
+  // Each page loads in a new iframe behind the one showing and takes its place only once it is fully
+  // drawn, so moving between pages never flashes (see scripts/ourhouse-demo/frames.js).
+  // Each is laid out at the width its page needs, before the page is drawn.
   useEffect(() => {
-    const observer = new ResizeObserver(([entry]) => setScale(entry.contentRect.width / APP_WIDTH))
-    observer.observe(screenRef.current)
-    return () => observer.disconnect()
-  }, [])
+    if (!seen || isSmall) return
+    const box = screenRef.current
+    const widths = new WeakMap()
+    function size(frame) {
+      const width = widths.get(frame) || APP_WIDTH
+      Object.assign(frame.style, { width: `${width}px`, height: `${width / 1.6}px`, transform: `scale(${box.clientWidth / width})` })
+    }
+    const frames = stackFrames(box, {
+      // The app's server.js knows the preview by this name
+      attributes: { name: 'ourhouse-preview', title: 'OurHouse demo' },
+      // Kept after leaving it, so "Reset demo" is instant
+      keep: ['landing.html'],
+      layout(frame, next) { widths.set(frame, FORM_PAGES.includes(next) ? FORM_WIDTH : APP_WIDTH); size(frame) },
+      // The bar's note changes in the same step as the page
+      show(frame, next) { flushSync(() => setPage(next)) },
+    })
+    framesRef.current = frames
+    const observer = new ResizeObserver(() => box.querySelectorAll('iframe').forEach(size))
+    observer.observe(box)
+    let start = 'landing.html'
+    try { start = sessionStorage.getItem('ourhouse-demo-page:preview') || start } catch { /* start over */ }
+    frames.go(`${DEMO}app/${start}`)
+    return () => { observer.disconnect(); frames.destroy(); framesRef.current = null }
+  }, [seen, isSmall])
 
   // Its animations would keep running offscreen and slow down the rest of the page, so hide it there.
   // It is also hidden (paused) while a camera sketch runs; the picture behind it shows instead.
@@ -51,40 +92,45 @@ export default function OurHousePreview({ paused }) {
     return () => window.removeEventListener('message', onMessage)
   }, [])
 
+  // Back to the landing page, signed out, with the sample data as it was
   function reset() {
-    const app = frameRef.current.contentWindow
-    app.OurHouseDemo?.reset()
-    app.location.replace(APP)
+    const frames = framesRef.current
+    if (!frames) return
+    frames.front?.contentWindow.OurHouseDemo?.reset()
+    frames.go(LANDING)
   }
 
   let note = 'Live preview with made-up data'
   if (isSmall) note = 'OurHouse'
   else if (page === 'login.html' || page === 'register.html') {
-    note = "Demo only. No account is created, so please don't use a real password."
+    // Short enough to stay on one line next to the buttons at every width
+    note = "Don't use a real password"
   }
 
   const picture = `${DEMO}preview.webp`
+  const behind = isSmall ? picture : pictureOf(page)
   return (
     <div className="preview">
       <div className="preview-bar">
         <span>{note}</span>
-        {!isSmall && <button type="button" className="button" onClick={reset}>Reset demo</button>}
+        {!isSmall && (
+          <button
+            type="button"
+            className="button"
+            onClick={reset}
+            // The landing page is kept ready (see frames.js); if not yet, start getting it ready now
+            onPointerEnter={() => framesRef.current?.prepare(LANDING)}
+            onFocus={() => framesRef.current?.prepare(LANDING)}
+          >
+            Reset demo
+          </button>
+        )}
         <a className="button button-primary preview-open" href={`${DEMO}index.html`}>Open full demo</a>
       </div>
-      {/* The picture also shows while the live version loads */}
-      <div className="preview-screen" ref={screenRef} style={{ backgroundImage: `url(${picture})` }}>
-        {isSmall ? (
-          <img src={picture} alt="OurHouse dashboard: an illustrated house next to a weekly task board" width="100%" />
-        ) : (
-          <iframe
-            ref={frameRef}
-            name="ourhouse-preview"
-            title="OurHouse dashboard demo"
-            src={APP}
-            loading="lazy"
-            style={{ transform: `scale(${scale})`, display: nearScreen && !paused ? 'block' : 'none' }}
-          />
-        )}
+      {/* Hidden (paused) offscreen and while a camera sketch runs: see index.css */}
+      <div className="preview-screen" ref={screenRef} data-paused={!nearScreen || paused || undefined} style={{ backgroundImage: `url(${behind})` }}>
+        {/* Otherwise the app's iframes go here (see above) */}
+        {isSmall && <img src={picture} alt="OurHouse dashboard: an illustrated house next to a weekly task board" width="100%" />}
       </div>
     </div>
   )

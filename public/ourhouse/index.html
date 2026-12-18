@@ -14,7 +14,10 @@
       .bar a:hover { text-decoration: underline; }
       .bar button { padding: 0.3rem 0.8rem; border: 1px solid #6b7278; border-radius: 6px; background: none; color: #fff; font: inherit; white-space: nowrap; cursor: pointer; }
       .bar button:hover { background: #3d4246; }
-      iframe { flex: 1; width: 100%; min-height: 0; border: 0; }
+      /* The app's pages, on top of each other while one replaces another: see frames.js */
+      .screen { position: relative; flex: 1; min-height: 0; }
+      .screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+      /* Until the first page is drawn: the main colour of the page that will show (set below) */
       .bar.warn span { color: #ffd479; }
       @media (max-width: 800px) {
         .bar span { display: none; }
@@ -30,28 +33,57 @@
       <span id="note" role="status">Demo with made-up data. Changes are saved only in this browser.</span>
       <button type="button" id="reset">Reset demo</button>
     </div>
-    <iframe id="app" title="OurHouse demo"></iframe>
+    <div class="screen"></div>
     <script>
-      const frame = document.getElementById('app')
+      // This runs before anything is drawn, so a refresh draws the bar and the space below it once, as they'll stay.
+      // Start on the landing page, or after a refresh, on the page that was showing (app/server.js keeps it).
+      // A login or register page opened in a tab of its own comes here with ?page= to get this bar.
+      const app = (page) => new URL('app/' + page, location.href).href
+      const pageOf = (url) => new URL(url).pathname.split('/').pop()
+      const asked = new URLSearchParams(location.search).get('page')
+      let last = null
+      try { last = sessionStorage.getItem('ourhouse-demo-page:full') } catch { /* start over */ }
+      history.replaceState({ ourhouse: history.state?.ourhouse || app(['login.html', 'register.html'].includes(asked) ? asked : last || 'landing.html') }, '')
+
+      // The note says not to use a real password on the pages that ask for one
       const note = document.getElementById('note')
       const usualNote = note.textContent
-
-      // The app says which page it is on
-      window.addEventListener('message', (event) => {
-        if (event.source !== frame.contentWindow || !event.data.ourhousePage) return
-        const asksForPassword = ['login.html', 'register.html'].includes(event.data.ourhousePage)
+      function noteFor(page) {
+        const asksForPassword = ['login.html', 'register.html'].includes(page)
         document.querySelector('.bar').classList.toggle('warn', asksForPassword)
-        note.textContent = asksForPassword
-          ? "Demo only. No account is created, so please don't use a real password."
-          : usualNote
+        note.textContent = asksForPassword ? "Demo only. No account is created, so please don't use a real password." : usualNote
+      }
+      noteFor(pageOf(history.state.ourhouse))
+      // Behind the frames until the first page is drawn: that page's main colour, so a refresh shows no white
+      const COLOURS = { 'landing.html': '#c78c5c', 'login.html': '#b7aaa9', 'register.html': '#bcb1b0' }
+      document.querySelector('.screen').style.background = COLOURS[pageOf(history.state.ourhouse)] || '#d5b17d'
+    </script>
+    <script type="module">
+      import { stackFrames } from './frames.js'
+
+      const frames = stackFrames(document.querySelector('.screen'), {
+        attributes: { title: 'OurHouse demo' },
+        // Kept after leaving it, so "Reset demo" and Back to it are instant
+        keep: ['landing.html'],
+        // In the same step as the new page appears
+        show(frame, page) { noteFor(page) },
+        // A page the app moves to becomes a step for the Back button
+        navigate(url) {
+          history.pushState({ ourhouse: url }, '')
+          frames.go(url)
+        },
       })
+      addEventListener('popstate', (event) => { if (event.state?.ourhouse) frames.go(event.state.ourhouse) })
+      frames.go(history.state.ourhouse)
 
-      const page = new URLSearchParams(location.search).get('page')
-      frame.src = 'app/' + (['login.html', 'register.html'].includes(page) ? page : 'landing.html')
-
-      document.getElementById('reset').addEventListener('click', () => {
-        frame.contentWindow.OurHouseDemo.reset()
-        frame.contentWindow.location.replace('app/landing.html')
+      // Back to the landing page, signed out, with the sample data as it was.
+      // It's kept ready (see frames.js); if not yet, start getting it ready as the pointer comes near.
+      const resetButton = document.getElementById('reset')
+      for (const type of ['pointerenter', 'focus']) resetButton.addEventListener(type, () => frames.prepare(app('landing.html')))
+      resetButton.addEventListener('click', () => {
+        frames.front?.contentWindow.OurHouseDemo?.reset()
+        history.replaceState({ ourhouse: app('landing.html') }, '')
+        frames.go(app('landing.html'))
       })
     </script>
   </body>
